@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB" data-edition="codex" data-setting="night">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#14110f">
+<title>The Branches of Mathematics</title>
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/tree.css">
+<link rel="stylesheet" href="styles/field-guide.css">
+<link rel="stylesheet" href="styles/binding.css">
+<link rel="stylesheet" href="styles/illustrations.css">
+<link rel="stylesheet" href="styles/reading-room.css">
+</head>
+<body>
+<svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.6"/><path d="m15.4 15.4 4.7 4.7"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5.5C9.5 3.8 6 3.4 2.5 4.3v14c3.5-.9 7-.5 9.5 1.2 2.5-1.7 6-2.1 9.5-1.2v-14c-3.5-.9-7-.5-9.5 1.2Zm0 0v14"/></symbol>
+ <symbol id="i-progress" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m7.7 12.2 2.7 2.7 5.8-6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12 4.7 4.7 10.4-10.6"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M19.5 12h-14m5.5-5.5L5.5 12l5.5 5.5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+ <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13m8-13v13" stroke-width="2.8"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="m7.5 4.5 11 7.5-11 7.5Z"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 1.5 2.2 8.3 8.3 2.2-8.3 2.2-2.2 8.3-2.2-8.3L1.5 12l8.3-2.2Z"/></symbol>
+ <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.7"/><circle cx="5" cy="18.5" r="1.7"/><circle cx="19" cy="18.5" r="1.7"/><path d="M12 6v2c0 3-7 3-7 7v1.5M12 8c0 3 7 3 7 7v1.5"/></symbol>
+</svg>
+<a href="#atlas" class="skip">Skip to the skill tree</a>
+<header class="mast codex-mast room-mast">
+  <div class="room-bar">
+    <a class="room-contents" href="#atlas" aria-label="Go to the tree of subjects">
+      <svg class="room-seal" viewBox="0 0 42 39" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M3 25.6c6.6-1.6 12.6-.6 18 2.8 5.4-3.4 11.4-4.4 18-2.8v5c-6.1-1.1-12.1-.1-18 3.2-5.9-3.3-11.9-4.3-18-3.2zM21 27.5v-15M21 22c-4-.4-7.2-2.6-8.5-6.9 4.1-.4 7.3 2 8.5 6.9ZM21 18c1.8-4.4 4.9-6.9 8.5-7.2-.3 4-3.4 6.8-8.5 7.2ZM21 13c-2.6-3.4-2.4-6.6.1-9 2.5 2.4 2.7 5.6-.1 9Z" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M5 33.6c5.8-.8 10.1-.2 16 2.8 5.9-3 10.2-3.6 16-2.8" stroke-width=".75"/>
+      </svg>
+      <span>Subject map</span>
+    </a>
+    <nav aria-label="Field guide tools">
+      <button id="search-open" class="search-launch" aria-label="Find a subject"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Find a subject</span><kbd>/</kbd></button>
+      <button id="guide-open" aria-label="Where to begin"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Where to begin</span></button>
+      <button id="bookmarks-open" aria-label="Bookmarks"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4Z"/></svg><span>Bookmarks</span></button>
+      <button id="progress-open" aria-label="My progress"><svg class="ico" aria-hidden="true"><use href="#i-progress"/></svg><span>My progress</span><small id="nav-count">0</small></button>
+    </nav>
+  </div>
+  <div class="gallery-front">
+    <div class="gallery-art" aria-hidden="true"><div class="gallery-light"></div></div>
+    <div class="gallery-inscription">
+      <h1>The Branches <em>of Mathematics</em></h1>
+      <p>An illustrated field guide for independent learners.</p>
+    </div>
+  </div>
+</header>
+
+<main id="atlas" class="observatory">
+ <section class="tree-frame" aria-labelledby="tree-title">
+  <div class="tree-toolbar">
+   <div class="tree-label"><svg class="ico"><use href="#i-branch"/></svg><h2 id="tree-title">Tree of subjects</h2><span id="tree-metadata"></span></div>
+   <div class="chart-controls" role="group" aria-label="Diagram controls">
+    <button id="zoom-out" title="Zoom out" aria-label="Zoom out"><svg class="ico"><use href="#i-minus"/></svg></button>
+    <button id="zoom-in" title="Zoom in" aria-label="Zoom in"><svg class="ico"><use href="#i-plus"/></svg></button>
+    <button id="fit" title="Fit the entire curriculum" aria-label="Fit the entire curriculum"><svg class="ico"><use href="#i-fit"/></svg></button>
+    <i aria-hidden="true"></i>
+    <button id="locate" title="Locate selected subject" aria-label="Locate selected subject"><svg class="ico"><use href="#i-focus"/></svg></button>
+    <button id="motion-toggle" title="Pause motion" aria-label="Pause motion" aria-pressed="false"><svg class="ico"><use href="#i-pause"/></svg></button>
+   </div>
+  </div>
+  <div class="chart-field"><div class="material-ground" aria-hidden="true"></div><div id="tree-host"></div></div>
+  <div class="tree-foot"><span class="legend-path"><i></i>Prerequisite</span><span class="legend-sel"><i></i>Selected path</span><span class="map-hint">Scroll to explore · Select a subject to inspect</span></div>
+ </section>
+ <div id="desktop-dock"></div>
+ <button class="reopen" id="reopen" hidden><svg class="ico"><use href="#i-book"/></svg><span>Subject details</span></button>
+ <button class="mobile-panel" id="mobile-panel-open"><svg class="ico"><use href="#i-star"/></svg><span id="mobile-selected">Differential Geometry</span><span>Inspect <span aria-hidden="true">↗</span></span></button>
+</main>
+<dialog id="mobile-sheet" aria-labelledby="subject-title"></dialog>
+<aside id="subject-panel" aria-labelledby="subject-title">
+<button type="button" id="bookmark-toggle" class="codex-ribbon" aria-label="Bookmark this folio" aria-pressed="false" title="Bookmark this folio">
+ <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.3h11v17l-5.5-4-5.5 4Z"/></svg>
+</button>
+
+ <div class="panel-top"><span class="panel-label"><svg class="ico"><use href="#i-book"/></svg>Facing folio</span>
+  <div><button id="learn-toggle" aria-pressed="false"></button><button id="previous" class="icon-btn" title="Previous subject" aria-label="Previous subject" hidden><svg class="ico"><use href="#i-back"/></svg></button><button id="panel-close" class="icon-btn" title="Close subject details" aria-label="Close subject details"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ </div>
+ <div id="subject-scroll"><div class="panel-body">
+  <div class="subject-taxonomy"><span id="subject-branch"></span><i></i><span id="subject-stage"></span><span class="folio-pager" role="group" aria-label="Turn the pages">
+ <button id="folio-prev" class="folio-turn" type="button" aria-label="Previous folio" title="Previous folio">‹</button>
+ <span id="folio-number"></span>
+ <button id="folio-next" class="folio-turn" type="button" aria-label="Next folio" title="Next folio">›</button>
+</span>
+</div>
+  <h2 id="subject-title" tabindex="-1"></h2>
+  <div id="vision"></div><div id="edition-feature"></div>
+  <section class="subject-idea"><h3>The idea</h3><p id="essence"></p><p id="subject-summary"></p></section>
+  <section class="use-block"><h3>What it makes possible</h3><p id="example-use"></p>
+   <details class="details-section" id="more-notes"><summary>Learning goals &amp; connections</summary><div id="deeper"></div></details>
+  </section>
+  <section class="requirements"><div class="req-head"><h3 id="req-heading">Prerequisites</h3><span id="state-text"></span></div><div id="prerequisites"></div></section>
+ </div></div>
+</aside>
+<dialog class="atlas-dialog" id="search-dialog" aria-labelledby="search-title"><div class="dhead"><h2 id="search-title">Find a subject</h2><button class="icon-btn" data-close aria-label="Close search"><svg class="ico"><use href="#i-close"/></svg></button></div><label class="searchbox"><svg class="ico"><use href="#i-search"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Subject, idea or keyword" aria-label="Subject, idea or keyword"><kbd>Esc</kbd></label><div class="results-meta" id="search-info" aria-live="polite"></div><div class="dlist" id="search-results"></div></dialog>
+<dialog class="atlas-dialog" id="bookmarks-dialog" aria-labelledby="bookmarks-title">
+ <div class="dhead"><h2 id="bookmarks-title">Bookmarked folios</h2><button class="icon-btn" data-close aria-label="Close bookmarks"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ <div id="bookmarked-folios" class="dlist"></div>
+ <p class="minor" id="bookmark-storage-message" hidden>These bookmarks are available for this session.</p>
+</dialog>
+
+<dialog class="atlas-dialog" id="guide" aria-labelledby="guide-title"><div class="dhead"><h2 id="guide-title">Where to begin</h2><button class="icon-btn" data-close aria-label="Close guide"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ <p>With school algebra, functions and trigonometry in hand, you can start any of these three subjects. They can be studied in parallel.</p><div id="start-list" class="dlist"></div>
+ <details><summary>How to read the tree</summary><p>Follow arrows down from a prerequisite to the subject that uses it. When several arrows meet, this curriculum assumes you know something from each incoming subject. Select a subject to see what each contributes.</p></details>
+</dialog>
+<dialog class="atlas-dialog" id="progress-dialog" aria-labelledby="progress-title"><div class="dhead"><h2 id="progress-title">My progress</h2><button class="icon-btn" data-close aria-label="Close progress"><svg class="ico"><use href="#i-close"/></svg></button></div><p id="progress-summary"></p><progress id="progress-bar" value="0" max="35" aria-label="Subjects learned"></progress><div id="progress-list"></div><p id="storage-info" class="minor"></p></dialog>
+<div role="status" aria-live="polite" class="sr" id="announcement"></div>
+<noscript><p class="noscript">Enable JavaScript to explore the skill tree and its mathematical illustrations.</p></noscript>
+<script>const SUBJECTS = /* CURRICULUM */ [];</script>
+<script src="scripts/subject-glyphs.js"></script>
+<script src="scripts/illustrations.js"></script>
+<script src="scripts/tree.js"></script>
+<script src="scripts/folios.js"></script>
+<script src="scripts/atlas.js"></script>
+<script src="scripts/selection.js"></script>
+</body>
+</html>
