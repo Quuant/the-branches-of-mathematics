@@ -1,5 +1,7 @@
 # The Branches of Mathematics
 
+[Open the illustrated field guide](https://quuant.github.io/the-branches-of-mathematics/)
+
 An illustrated field guide for independent learners of pure mathematics. Follow a prerequisite path through 35 subjects, open a folio to explore its animated illustration, and see what the subject lets you do. The tree describes one route through the material. Many mathematics courses take a different order.
 
 ## Open the guide
