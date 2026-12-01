@@ -38,14 +38,13 @@ a { color: var(--gold); }
 .tree-label,
 .chart-controls,
 .panel-top,
-.panel-label,
-.panel-top>div,
+.subject-actions,
 .reopen,
 .dhead,
 .searchbox {
   display: flex; align-items: center;
 }
-.subject-taxonomy, .mobile-panel { align-items: center; }
+.mobile-panel { align-items: center; }
 .mast nav button { line-height: 1.2; white-space: nowrap; }
 .mast .search-launch:hover { border-color: #82755b; }
 kbd {
@@ -58,7 +57,7 @@ kbd {
   padding: 2px 4px; min-width: 18px; text-align: center;
 }
 
-/* Foldout and facing folio. */
+/* Subject map and detail panel. */
 .observatory {
   display: grid; grid-template-columns: minmax(0,1fr) var(--dock); position: relative;
 }
@@ -83,34 +82,29 @@ kbd {
 .chart-field { position: relative; isolation: isolate; }
 #tree-host { position: relative; height: var(--sky-h); min-width: 0; }
 .tree-foot { display: flex; align-items: center; gap: 18px; line-height: 1.35; }
-.tree-foot>span:not(.map-hint) { display: flex; gap: 7px; align-items: center; }
+.tree-foot>span { display: flex; gap: 7px; align-items: center; }
 .tree-foot i { width: 20px; height: 1px; display: block; position: relative; }
 .tree-foot i:after {
   content: ""; position: absolute; right: 0; top: -2px; border-style: solid;
   border-color: transparent transparent transparent #8094a1;
   border-width: 2.5px 0 2.5px 4px;
 }
-.map-hint { margin-left: auto; color: #93a1a8; }
 #subject-panel { --accent: #8bd5bd; display: flex; flex-direction: column; overflow: hidden; }
-.panel-top { justify-content: space-between; }
-.panel-label { gap: 7px; text-transform: uppercase; }
-.panel-label .ico { width: 14px; height: 14px; }
+.subject-actions { margin-left: auto; gap: 4px; }
+#previous { display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; background: none; font-size: 12px; }
+#previous .ico { width: 14px; height: 14px; }
 #subject-scroll {
   min-height: 0; overflow-y: auto; flex: 1; scrollbar-width: thin;
   overscroll-behavior: contain;
 }
-.subject-taxonomy {
-  display: flex; flex-wrap: wrap; text-transform: uppercase;
-  font: 600 9px/1.4 var(--sans);
-}
-.subject-taxonomy i { height: 2px; width: 2px; border-radius: 50%; }
+#subject-stage { font: 550 11px/1.4 var(--sans); }
 #subject-title { outline-offset: 4px; }
 #vision { margin: 15px 0 15px; min-width: 0; }
-.subject-idea h3, .use-block h3, .requirements h3 {
+.use-block h3, .requirements h3 {
   font: 650 9px/1.5 var(--sans); text-transform: uppercase; margin-bottom: 5px;
 }
 .details-section h4 { font: 650 9px/1.5 var(--sans); text-transform: uppercase; }
-.subject-idea p, .use-block p, .requirements p { line-height: 1.55; }
+#subject-summary, .use-block p, .requirements p { line-height: 1.55; }
 .use-block { margin-top: 14px; }
 .requirements { margin-top: 13px; padding-top: 12px; border-top: 1px solid #35434a; }
 .req-head {
@@ -248,7 +242,6 @@ kbd {
   #tree-metadata { margin-left: 0; }
   .chart-controls .ico { width: 13px; height: 13px; }
   .tree-foot { gap: 9px; }
-  .map-hint { display: none; }
   #mobile-sheet .panel-top { padding: 5px 11px 5px 16px; }
   #mobile-sheet .icon-btn { width: 34px; height: 34px; }
   .mobile-panel { margin-top: 6px; }
@@ -281,16 +274,13 @@ kbd {
 .at-space { position: relative; overflow: hidden; min-height: 100%; }
 .at-plane { position: absolute; left: 0; top: 0; transform-origin: top left; isolation: isolate; }
 .at-lines { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-.at-chart-marks { fill: none; stroke-width: .7; }
 .at-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .at-path { transition: opacity .28s,stroke .28s,stroke-width .28s; }
 
 /* Stage markers and course names. */
 .at-rank {
-  position: absolute; z-index: 1; left: 18px; display: flex; align-items: center;
-  gap: 7px; line-height: 1; pointer-events: none;
+  position: absolute; z-index: 1; left: 18px; pointer-events: none;
 }
-.at-rank-mark { display: grid; place-items: center; min-width: 14px; }
 .at-rank-title { text-transform: uppercase; }
 
 /* Pointer and keyboard interaction. */
@@ -339,7 +329,7 @@ kbd {
 .at-thread, .at-spark { display: none; }
 </style>
 <style>
-/* Facing-page typography, bookbinding, folio navigation and subject illustrations. */
+/* Subject typography, map decoration and navigation. */
 
 :root {
   --serif: "Baskervville","Palatino Linotype","Book Antiqua",Georgia,serif;
@@ -396,7 +386,6 @@ body { color: var(--ink); font-family: var(--sans); }
 
 /* Subject seals and stage lettering. */
 .at-rank-title { font: 700 10.5px/1.12 var(--sans); letter-spacing: .12em; }
-.at-rank-mark { font: italic 16px/1 var(--serif); }
 .at-badge {
   filter: none; transform-origin: 50% 50%;
   background: center/100% 100% no-repeat url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zNiAtMzYgNzIgNzIiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzllN2EzNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNLTI2IDEzcS00IDgtNyA2LTItMiAyLTRtLTIgNHEyIDMgNyAzTTI2LTEzcTQtOCA3LTYgMiAyLTIgNG0yLTRxLTItMy03LTMiIHN0cm9rZS13aWR0aD0iLjk1Ii8+PHBhdGggZD0ibS0yNiAxLTMgNSAzIDRtNTItMTEgMy01LTMtNCIgc3Ryb2tlLXdpZHRoPSIuNyIvPjwvZz48ZyBmaWxsPSIjYmY5YTUwIiBzdHJva2U9IiM4ZjZjM2EiIHN0cm9rZS13aWR0aD0iLjUiPjxwYXRoIGQ9Ik0wLTI5bDIuMiAzLTIuMiAzLTIuMi0zWm0wIDUyIDIuMiAzTDAgMjlsLTIuMi0zWiIvPjxjaXJjbGUgY3g9Ii0yOSIgY3k9IjEyIiByPSIxLjQiLz48Y2lyY2xlIGN4PSIyOSIgY3k9Ii0xMiIgcj0iMS40Ii8+PC9nPjwvc3ZnPgo=");
@@ -407,7 +396,7 @@ body { color: var(--ink); font-family: var(--sans); }
 .at-selected .at-badge {
   transform: translateY(-1px) scale(1.09); filter: drop-shadow(0 2px 2px #8c622d38);
 }
-.at-axis, .at-facets, .at-crown, .at-frame path, .at-aureole, .at-polar, .at-orbit {
+.at-axis, .at-facets, .at-frame path, .at-aureole, .at-polar, .at-orbit {
   display: none;
 }
 .at-badge .at-casing, .at-badge .at-casing-gold { stroke-linejoin: round; }
@@ -433,60 +422,49 @@ body { color: var(--ink); font-family: var(--sans); }
   justify-content: flex-start; min-height: 35px; margin: 0 3px 0 8px; padding: 6px 1px;
   border-top: 1px solid #aa936a78; font-size: 10px;
 }
-.tree-foot .map-hint { margin-left: auto; }
 .tree-foot .legend-sel i { box-shadow: none; }
 
-/* Facing folio. */
+/* Subject details. */
 #desktop-dock { position: relative; top: 0; min-width: 0; }
 #subject-panel { border: 0; border-right: 6px solid #dfcfad; height: calc(var(--sky-h) + 80px); }
 .panel-top {
   min-height: 45px; margin: 0 15px 0 21px; padding: 4px 1px; gap: 6px; background: none;
   border-bottom: 1px solid #aa936a78;
 }
-.panel-label { font: 650 9px/1.1 var(--sans); letter-spacing: .16em; }
-.panel-top>div { gap: 1px; }
 .panel-body { padding: 16px 21px 20px 25px; }
-.subject-taxonomy {
-  font-weight: 650; font-size: 9px; letter-spacing: .08em; padding-right: 25px;
-  line-height: 1.4; gap: 5px;
+.subject-pager {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--rule);
 }
-#folio-number { font: italic 11px/1.25 var(--serif); letter-spacing: 0; text-transform: none; }
-.folio-pager {
-  display: inline-flex; align-items: center; gap: 3px; margin-left: auto;
-  white-space: nowrap;
+.subject-pager button {
+  display: flex; align-items: center; gap: 5px; background: none; text-align: left;
+  min-height: 32px; padding: 2px; font: 500 12px/1.35 var(--sans); color: var(--gold);
 }
-.folio-turn {
-  background: none; padding: 0 2px; min-width: 16px; height: 20px; display: inline-grid;
-  place-items: center;
-}
-.folio-turn svg { width: 12px; height: 12px; }
+.subject-pager .ico { width: 14px; height: 14px; }
+#subject-next { grid-column: 2; justify-content: end; text-align: right; }
+.subject-pager button:hover span, #previous:hover { text-decoration: underline; text-underline-offset: 3px; }
 #subject-title {
   font: 500 clamp(26px,2.4vw,36px)/1.07 var(--serif); letter-spacing: -.035em;
   margin: 8px 0 9px;
 }
 .panel-body:has(#vision) #vision { margin: 12px 0 14px; }
-.subject-idea h3, .use-block h3, .requirements h3, .details-section h4 {
+.use-block h3, .requirements h3, .details-section h4 {
   font-family: var(--sans); letter-spacing: .115em;
 }
-.subject-idea p, .use-block p, .requirements p { font: 400 14px/1.48 var(--serif); }
+#subject-summary, .use-block p, .requirements p { font: 400 14px/1.48 var(--serif); }
 #essence { font: italic 17px/1.3 var(--serif); }
-.subject-idea #essence { margin: 2px 0 5px; }
-.details-section p { font-size: 13px; }
+.details-section p { font: 400 13px/1.48 var(--serif); }
+#subject-topics { margin-top: 16px; }
+#subject-topics .details-section { margin: 0; border-top: 1px solid var(--edge); }
+#subject-topics .details-section:last-child { border-bottom: 1px solid var(--edge); }
+#subject-topics summary { padding: 8px 0; }
+#subject-topics p { margin: 0 0 10px 12px; }
+#subject-check { border-left: 2px solid var(--fine-gold); padding-left: 10px; }
 .req-link { border: 1px solid #b2a18189; border-radius: 1px; padding: 8px; gap: 8px; }
 .req-sigil { border-radius: 1px; border: 1px solid #b2945e; }
 #learn-toggle { border: 1px solid #b29a6e; border-radius: 2px; font-size: 10px; padding: 4px 6px; }
 #learn-toggle:hover { box-shadow: none; }
 
-/* Bookmark ribbon. */
-.codex-ribbon {
-  position: absolute; right: 16px; top: 44px; z-index: 5; display: grid;
-  place-items: start center; padding: 5px 0 0; width: 19px; height: 30px; border: 0;
-  border-top: 1px solid #aa8971; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);
-  transition: height .25s,background .25s;
-}
-.codex-ribbon .ico, .codex-ribbon svg { width: 12px; height: 12px; }
-.codex-ribbon:hover, .codex-ribbon:focus-visible { height: 36px; }
-.codex-ribbon:focus-visible { outline: 0; }
 .atlas-dialog, #mobile-sheet { border: 1px solid #947948; border-radius: 3px; }
 .searchbox { border: 1px solid #b3a17d; border-radius: 1px; }
 @media (max-width:1150px) {
@@ -494,8 +472,6 @@ body { color: var(--ink); font-family: var(--sans); }
   .tree-frame { padding-right: 7px; }
   .panel-body { padding: 15px 14px 18px 20px; }
   .panel-top { margin: 0 10px 0 15px; }
-  .codex-ribbon { right: 12px; }
-  .tree-foot .map-hint { font-size: 9px; }
 }
 
 @media (max-width:850px) {
@@ -509,7 +485,6 @@ body { color: var(--ink); font-family: var(--sans); }
   #mobile-sheet[open] { border-radius: 4px 4px 0 0; }
   #mobile-sheet .panel-top { padding: 4px 0; margin: 0 12px; min-height: 42px; }
   #mobile-sheet .panel-body { padding: 15px 17px max(16px,env(safe-area-inset-bottom)); }
-  #mobile-sheet .codex-ribbon { top: 42px; }
 }
 
 @media (max-width:600px) {
@@ -523,7 +498,6 @@ body { color: var(--ink); font-family: var(--sans); }
   .tree-label>.ico { width: 13px; }
   #tree-metadata { font-size: 8px; padding-left: 4px; }
   .tree-foot { min-height: 25px; margin-left: 3px; font-size: 9px; padding: 4px 0; }
-  .tree-foot .map-hint { display: none; }
   .chart-controls button { width: 22px; height: 24px; }
   .chart-controls>i { margin: 0 1px; }
   .mobile-panel { font-size: 11px; padding: 7px 9px; }
@@ -536,7 +510,6 @@ body { color: var(--ink); font-family: var(--sans); }
 
 @media (max-width:600px) {
   .mast nav button, .mast nav button.search-launch { min-width: 32px; }
-  .tree-foot::after { content: "Swipe to explore →"; margin-left: auto; }
 }
 </style>
 <style>
@@ -599,9 +572,7 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .at-host {color:#efddb9}
 .at-scroll {scrollbar-color:#77644888 transparent}
 .at-scroll::-webkit-scrollbar-thumb {background:#77644888}
-.at-chart-marks {stroke:#ad8d58; opacity:.57}
 .at-rank {color:#d0ad78; text-shadow:1px 0 2px #221b15, 0 1px 3px #221b15}
-.at-rank-mark {color:#d8b27a}
 .at-edge {stroke:color-mix(in srgb,var(--at-edge-color) 15%,#bca077)}
 .at-path-back {stroke:#21180e; opacity:.70; stroke-width:3.1}
 .at-path {stroke-width:1.28; opacity:.65}
@@ -633,7 +604,7 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .at-node:hover .at-label,.at-node:focus-visible .at-label,.at-node.at-selected .at-label {color:#ffe5a7}
 .at-check circle {fill:#415442;stroke:#e6d5aa}
 .at-check path {stroke:#fff1cd}
-.tree-foot,.tree-foot .map-hint,.tree-foot::after {color:#bfac8c}
+.tree-foot {color:#bfac8c}
 .tree-foot i {background:#b29a75}.tree-foot i:after {border-left-color:#b29a75}
 .tree-foot .legend-sel i {background:#e8c081}.tree-foot .legend-sel i:after {border-left-color:#e8c081}
 #subject-panel, #mobile-sheet #subject-panel {
@@ -641,14 +612,8 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
   border-right-color:#5a432f;
   box-shadow:inset 1px 0 #7960447d, inset -1px 0 #a07d4f38, inset 0 1px #aa8b5660;
 }
-.panel-label,.panel-label .ico {color:#dfba80}
-.subject-taxonomy {color:#c5b495}
-.subject-taxonomy i {background:#b19a70}
-#subject-branch {color:var(--accent)}
-#folio-number {color:#e4c698}
-.folio-turn {color:#d6b583}
-.folio-turn:hover {color:#ffe6ab;background:#cda56824}
-.folio-turn:disabled {opacity:.45}
+#subject-stage {color:#d4be99}
+#previous {color:#dfc397}
 #subject-title {color:#f7e5c4;text-shadow:0 1px 2px #282018}
 #subject-title:focus-visible {position:relative;outline:none}
 #subject-title:focus-visible::before {content:"";position:absolute;inset:.17em auto .12em -7px;width:2px;background:#d6b980}
@@ -660,8 +625,8 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 #learn-toggle {border-color:#987c52;background:linear-gradient(160deg,#52412d,#433324);color:#f2dbac;box-shadow:inset 0 1px #c79d5e22}
 #learn-toggle:hover {background:#5e4930;border-color:#c49b63}
 #learn-toggle[aria-pressed=true] {border-color:#929773;background:#35402e;color:#ecedce}
-.subject-idea h3,.use-block h3,.requirements h3,.details-section h4 {color:#e4bc88}
-.subject-idea p,.use-block p,.requirements p {color:#ecdbc0}
+.use-block h3,.requirements h3,.details-section h4 {color:#e4bc88}
+#subject-summary,.use-block p,.requirements p {color:#ecdbc0}
 #essence {color:#f4dfb6}
 .details-section summary,.atlas-dialog details summary {color:#dbc9a6}
 .details-section summary:hover,.atlas-dialog summary:hover {color:#ffe1a3}
@@ -676,10 +641,8 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .req-link>.ico,.topic-link .ico {color:#d5b986}
 .topic-link:hover {color:#ffe4a6}
 .req-learned {background:#40513b}
-#bookmark-toggle {color:#f2dcba;border-top-color:#bd9766;background:linear-gradient(90deg,#765740 0,#ad845e 40%,#936e4d 70%,#75553b)}
-#bookmark-toggle:hover,#bookmark-toggle:focus-visible {background:linear-gradient(90deg,#8c6144,#c19264,#8c6144);color:#fff3d4}
-#bookmark-toggle[aria-pressed=true] {background:linear-gradient(90deg,#713b31,#a75c46 43%,#884636 75%,#5f3126);border-top-color:#c38d65}
-#bookmark-toggle:focus-visible {box-shadow:inset 0 0 0 2px #f4cb83}
+#bookmark-toggle[aria-pressed=true] {color:#f5cd9f;background:#693f30;border-color:#ab7352}
+#bookmark-toggle[aria-pressed=true] .ico {fill:#d89972}
 .atlas-dialog,#mobile-sheet {
   color:#efddbd; border-color:#aa8956; background:var(--folio-ground);
   box-shadow:0 22px 65px #080604bb,0 0 0 2px #302318,0 0 0 3px #776041;
@@ -720,7 +683,6 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .math-vision canvas:focus-visible{outline:2px solid var(--plate-rule);outline-offset:-3px}
 .math-vision.mv-scrubbing canvas{cursor:grabbing}
 .math-vision .mv-hint{display:inline-flex;align-items:center;gap:4px;margin-left:.55em;white-space:nowrap;color:var(--plate-hint);font:600 10px/1.35 "Inter","Segoe UI",sans-serif}
-.math-vision .mv-hint:before{content:"↔";font-size:13px}
 .math-vision figcaption{position:relative;margin:0;padding:9px 10px 10px 22px;border-top:1px solid var(--plate-edge);color:var(--plate-ink);background:var(--plate-cap);letter-spacing:0;font:400 12px/1.45 "Inter","Segoe UI",sans-serif}
 .math-vision figcaption:before{content:"";position:absolute;left:10px;top:15px;width:4px;height:4px;background:var(--plate-rule);transform:rotate(45deg)}
 [data-edition=codex]{--plate-bg:#30251f;--plate-cap:#2e241d;--plate-edge:#715b40;--plate-rule:#d9b677;--plate-hint:#dec397;--plate-ink:#efddb9}
@@ -728,7 +690,6 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 #edition-feature{margin:-6px 0 14px}
 #edition-feature:empty,#edition-feature[hidden]{display:none}
 .mv-construction{margin:0;padding:3px 0 0;border:0;display:flex;align-items:center;gap:5px;color:#e3cda9}
-.mv-construction legend{float:left;display:block;margin:0 6px 0 0;padding:0;align-self:center;font:italic 13px/1.35 "Baskervville",Georgia,serif}
 .mv-construction button{background:#35291f;color:#e8d9ba;text-align:center;border:1px solid #826b49;border-radius:1px;font:550 11px/1.4 "Inter","Segoe UI",sans-serif;padding:4px 7px;cursor:pointer}
 .mv-construction button:hover{border-color:#dbb978;background:#493626}
 .mv-construction button[aria-pressed=true]{color:#fff0d2;background:#664a2a;border-color:#d6b171;box-shadow:inset 0 -2px #c5a065}
@@ -797,10 +758,6 @@ html[data-setting="night"] {
   letter-spacing: -.049em; text-wrap: balance; text-shadow: 0 2px 12px #100c0ad9;
 }
 .room-mast .gallery-inscription h1 em { font: italic 400 1em/1.06 var(--serif); color: #e0bd88; letter-spacing: -.055em; }
-.room-mast .gallery-inscription p {
-  margin: 4px 0 0 2px; color: #d7c6a9; font: italic 400 clamp(13px,1.05vw,17px)/1.33 var(--serif);
-  text-shadow: 0 2px 6px #160f09;
-}
 .gallery-light {
   pointer-events: none; position: absolute; inset: 0;
   background: radial-gradient(ellipse at 94% 52%, #f6bc711b, transparent 12%);
@@ -850,7 +807,6 @@ html[data-setting="night"] {
   .gallery-inscription {max-width:82%}
   .room-mast .gallery-inscription h1 {font-size:clamp(24px,6.7vw,32px);line-height:1.01}
   .room-mast .gallery-inscription h1 em {display:block}
-  .room-mast .gallery-inscription p {margin:3px 0 0;font-size:12px;line-height:1.24;max-width:44ch}
 }
 
 @media(max-width:600px) {
@@ -880,17 +836,17 @@ html[data-setting="night"] {
  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 1.5 2.2 8.3 8.3 2.2-8.3 2.2-2.2 8.3-2.2-8.3L1.5 12l8.3-2.2Z"/></symbol>
  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.7"/><circle cx="5" cy="18.5" r="1.7"/><circle cx="19" cy="18.5" r="1.7"/><path d="M12 6v2c0 3-7 3-7 7v1.5M12 8c0 3 7 3 7 7v1.5"/></symbol>
 </svg>
-<a href="#atlas" class="skip">Skip to the skill tree</a>
+<a href="#atlas" class="skip">Skip to the subject map</a>
 <header class="mast codex-mast room-mast">
   <div class="room-bar">
-    <a class="room-contents" href="#atlas" aria-label="Go to the tree of subjects">
+    <a class="room-contents" href="#atlas" aria-label="Go to the subject map">
       <svg class="room-seal" viewBox="0 0 42 39" fill="none" stroke="currentColor" aria-hidden="true">
         <path d="M3 25.6c6.6-1.6 12.6-.6 18 2.8 5.4-3.4 11.4-4.4 18-2.8v5c-6.1-1.1-12.1-.1-18 3.2-5.9-3.3-11.9-4.3-18-3.2zM21 27.5v-15M21 22c-4-.4-7.2-2.6-8.5-6.9 4.1-.4 7.3 2 8.5 6.9ZM21 18c1.8-4.4 4.9-6.9 8.5-7.2-.3 4-3.4 6.8-8.5 7.2ZM21 13c-2.6-3.4-2.4-6.6.1-9 2.5 2.4 2.7 5.6-.1 9Z" stroke-width="1.3" stroke-linejoin="round"/>
         <path d="M5 33.6c5.8-.8 10.1-.2 16 2.8 5.9-3 10.2-3.6 16-2.8" stroke-width=".75"/>
       </svg>
       <span>Subject map</span>
     </a>
-    <nav aria-label="Field guide tools">
+    <nav aria-label="Main navigation">
       <button id="search-open" class="search-launch" aria-label="Find a subject"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Find a subject</span><kbd>/</kbd></button>
       <button id="guide-open" aria-label="Where to begin"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Where to begin</span></button>
       <button id="bookmarks-open" aria-label="Bookmarks"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4Z"/></svg><span>Bookmarks</span></button>
@@ -901,7 +857,6 @@ html[data-setting="night"] {
     <div class="gallery-art" aria-hidden="true"><div class="gallery-light"></div></div>
     <div class="gallery-inscription">
       <h1>The Branches <em>of Mathematics</em></h1>
-      <p>An illustrated field guide for independent learners.</p>
     </div>
   </div>
 </header>
@@ -909,7 +864,7 @@ html[data-setting="night"] {
 <main id="atlas" class="observatory">
  <section class="tree-frame" aria-labelledby="tree-title">
   <div class="tree-toolbar">
-   <div class="tree-label"><svg class="ico"><use href="#i-branch"/></svg><h2 id="tree-title">Tree of subjects</h2><span id="tree-metadata"></span></div>
+   <div class="tree-label"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg><h2 id="tree-title">Subject map</h2><span id="tree-metadata"></span></div>
    <div class="chart-controls" role="group" aria-label="Diagram controls">
     <button id="zoom-out" title="Zoom out" aria-label="Zoom out"><svg class="ico"><use href="#i-minus"/></svg></button>
     <button id="zoom-in" title="Zoom in" aria-label="Zoom in"><svg class="ico"><use href="#i-plus"/></svg></button>
@@ -920,131 +875,407 @@ html[data-setting="night"] {
    </div>
   </div>
   <div class="chart-field"><div class="material-ground" aria-hidden="true"></div><div id="tree-host"></div></div>
-  <div class="tree-foot"><span class="legend-path"><i></i>Prerequisite</span><span class="legend-sel"><i></i>Selected path</span><span class="map-hint">Scroll to explore · Select a subject to inspect</span></div>
+  <div class="tree-foot"><span class="legend-path"><i></i>Prerequisite</span><span class="legend-sel"><i></i>Selected path</span></div>
  </section>
  <div id="desktop-dock"></div>
  <button class="reopen" id="reopen" hidden><svg class="ico"><use href="#i-book"/></svg><span>Subject details</span></button>
- <button class="mobile-panel" id="mobile-panel-open"><svg class="ico"><use href="#i-star"/></svg><span id="mobile-selected">Differential Geometry</span><span>Inspect <span aria-hidden="true">↗</span></span></button>
+ <button class="mobile-panel" id="mobile-panel-open" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span id="mobile-selected"></span><span>View subject</span></button>
 </main>
 <dialog id="mobile-sheet" aria-labelledby="subject-title"></dialog>
 <aside id="subject-panel" aria-labelledby="subject-title">
-<button type="button" id="bookmark-toggle" class="codex-ribbon" aria-label="Bookmark this folio" aria-pressed="false" title="Bookmark this folio">
- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.3h11v17l-5.5-4-5.5 4Z"/></svg>
-</button>
-
- <div class="panel-top"><span class="panel-label"><svg class="ico"><use href="#i-book"/></svg>Facing folio</span>
-  <div><button id="learn-toggle" aria-pressed="false"></button><button id="previous" class="icon-btn" title="Previous subject" aria-label="Previous subject" hidden><svg class="ico"><use href="#i-back"/></svg></button><button id="panel-close" class="icon-btn" title="Close subject details" aria-label="Close subject details"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ <div class="panel-top">
+  <button id="previous" type="button" title="Back to the last subject you viewed" hidden><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+  <div class="subject-actions">
+   <button id="learn-toggle" aria-pressed="false"></button>
+   <button id="bookmark-toggle" class="icon-btn" aria-label="Bookmark subject" aria-pressed="false" title="Bookmark subject"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.3h11v17l-5.5-4-5.5 4Z"/></svg></button>
+   <button id="panel-close" class="icon-btn" title="Close subject details" aria-label="Close subject details"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
  </div>
  <div id="subject-scroll"><div class="panel-body">
-  <div class="subject-taxonomy"><span id="subject-branch"></span><i></i><span id="subject-stage"></span><span class="folio-pager" role="group" aria-label="Turn the pages">
- <button id="folio-prev" class="folio-turn" type="button" aria-label="Previous folio" title="Previous folio">‹</button>
- <span id="folio-number"></span>
- <button id="folio-next" class="folio-turn" type="button" aria-label="Next folio" title="Next folio">›</button>
-</span>
-</div>
+  <p id="subject-stage"></p>
   <h2 id="subject-title" tabindex="-1"></h2>
+  <p id="essence"></p>
   <div id="vision"></div><div id="edition-feature"></div>
-  <section class="subject-idea"><h3>The idea</h3><p id="essence"></p><p id="subject-summary"></p></section>
-  <section class="use-block"><h3>What it makes possible</h3><p id="example-use"></p>
-   <details class="details-section" id="more-notes"><summary>Learning goals &amp; connections</summary><div id="deeper"></div></details>
+  <p id="subject-summary"></p>
+  <section class="use-block"><h3>Example</h3><p id="example-use"></p></section>
+  <section id="subject-topics" aria-label="Topics" hidden></section>
+  <section class="use-block" id="subject-check" hidden><h3>Check your understanding</h3><p id="check-prompt"></p></section>
+  <details class="details-section" id="more-notes"><summary>Learning goals and related subjects</summary><div id="deeper"></div></details>
+  <section class="requirements">
+   <div class="req-head"><h3 id="req-heading">Prerequisites</h3><span id="state-text"></span></div>
+   <div id="prerequisites"></div>
   </section>
-  <section class="requirements"><div class="req-head"><h3 id="req-heading">Prerequisites</h3><span id="state-text"></span></div><div id="prerequisites"></div></section>
+  <nav class="subject-pager" aria-label="Browse subjects in map order">
+   <button id="subject-prev" type="button"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg><span></span></button>
+   <button id="subject-next" type="button"><span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </nav>
  </div></div>
 </aside>
 <dialog class="atlas-dialog" id="search-dialog" aria-labelledby="search-title"><div class="dhead"><h2 id="search-title">Find a subject</h2><button class="icon-btn" data-close aria-label="Close search"><svg class="ico"><use href="#i-close"/></svg></button></div><label class="searchbox"><svg class="ico"><use href="#i-search"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Subject, idea or keyword" aria-label="Subject, idea or keyword"><kbd>Esc</kbd></label><div class="results-meta" id="search-info" aria-live="polite"></div><div class="dlist" id="search-results"></div></dialog>
 <dialog class="atlas-dialog" id="bookmarks-dialog" aria-labelledby="bookmarks-title">
- <div class="dhead"><h2 id="bookmarks-title">Bookmarked folios</h2><button class="icon-btn" data-close aria-label="Close bookmarks"><svg class="ico"><use href="#i-close"/></svg></button></div>
- <div id="bookmarked-folios" class="dlist"></div>
- <p class="minor" id="bookmark-storage-message" hidden>These bookmarks are available for this session.</p>
+ <div class="dhead"><h2 id="bookmarks-title">Bookmarks</h2><button class="icon-btn" data-close aria-label="Close bookmarks"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ <div id="bookmarked-subjects" class="dlist"></div>
+ <p class="minor" id="bookmark-storage-message" hidden>Bookmarks are saved for this session only.</p>
 </dialog>
 
 <dialog class="atlas-dialog" id="guide" aria-labelledby="guide-title"><div class="dhead"><h2 id="guide-title">Where to begin</h2><button class="icon-btn" data-close aria-label="Close guide"><svg class="ico"><use href="#i-close"/></svg></button></div>
- <p>With school algebra, functions and trigonometry in hand, you can start any of these three subjects. They can be studied in parallel.</p><div id="start-list" class="dlist"></div>
- <details><summary>How to read the tree</summary><p>Follow arrows down from a prerequisite to the subject that uses it. When several arrows meet, this curriculum assumes you know something from each incoming subject. Select a subject to see what each contributes.</p></details>
+ <h3>Start with the basics</h3>
+ <div id="start-list" class="dlist"></div>
+ <h3>Start at university level</h3>
+ <div id="university-list" class="dlist"></div>
+ <details><summary>How to read the map</summary><p>An arrow leads from an earlier subject to one that uses it. Open any subject to see what each prerequisite contributes.</p></details>
 </dialog>
-<dialog class="atlas-dialog" id="progress-dialog" aria-labelledby="progress-title"><div class="dhead"><h2 id="progress-title">My progress</h2><button class="icon-btn" data-close aria-label="Close progress"><svg class="ico"><use href="#i-close"/></svg></button></div><p id="progress-summary"></p><progress id="progress-bar" value="0" max="35" aria-label="Subjects learned"></progress><div id="progress-list"></div><p id="storage-info" class="minor"></p></dialog>
+<dialog class="atlas-dialog" id="progress-dialog" aria-labelledby="progress-title"><div class="dhead"><h2 id="progress-title">My progress</h2><button class="icon-btn" data-close aria-label="Close progress"><svg class="ico"><use href="#i-close"/></svg></button></div><p id="progress-summary"></p><progress id="progress-bar" value="0" aria-label="Subjects learned"></progress><div id="progress-list"></div><p id="storage-info" class="minor"></p></dialog>
 <div role="status" aria-live="polite" class="sr" id="announcement"></div>
-<noscript><p class="noscript">Enable JavaScript to explore the skill tree and its mathematical illustrations.</p></noscript>
+<noscript><p class="noscript">Enable JavaScript to explore the subject map.</p></noscript>
 <script>const SUBJECTS = [
+  {
+    "id": "counting",
+    "title": "Counting & Arithmetic",
+    "stage": 0,
+    "branch": "foundations",
+    "essence": "What stays the same when you rearrange the things you are counting?",
+    "use": "Lay out twelve objects in three rows of four. Turn the array through a quarter turn and it has four rows of three. Both products count the same objects. Dividing twelve by four recovers the number of groups of four.",
+    "summary": "Give each object one counting word, in order, and the last word tells you how many there are. An empty collection has zero objects. You can compare two collections before you know either count. Pair their objects off one by one and see which collection has any left over.",
+    "ready": "You can begin with a handful of objects. Try touching each one once as you count.",
+    "goal": "Read, write and compare whole numbers, explain place value, and choose an operation for combining, comparing, grouping or sharing quantities.",
+    "check": "Twelve objects lie in three rows of four. You slide the rows farther apart. How can you tell there are still twelve without counting again?",
+    "prereqs": [],
+    "search": "number sense cardinality counting zero order addition subtraction multiplication division arithmetic place value whole numbers factors multiples",
+    "topics": [
+      {
+        "title": "Place value",
+        "text": "Bundle ten ones into a ten, then ten tens into a hundred. In 24, the 2 counts tens and the 4 counts ones. In 204, the zero holds the place for tens."
+      },
+      {
+        "title": "The four operations",
+        "text": "Addition joins collections. Subtraction undoes addition or finds how far apart two counts are. Multiplication counts equal groups. Division can ask how many groups fit or how much each group gets."
+      },
+      {
+        "title": "Factors and remainders",
+        "text": "Twelve objects make three full groups of four, so four is a factor of twelve. Fourteen objects make three full groups of four with two left over. That two is the remainder."
+      }
+    ]
+  },
+  {
+    "id": "measurement",
+    "title": "Geometry & Measurement",
+    "stage": 1,
+    "branch": "geometry",
+    "essence": "How do you turn a shape you can see into a measurement someone else can reproduce?",
+    "use": "Cover a rectangle with three rows of two square tiles. Double the length of each side and the larger rectangle holds four copies of the original. Its perimeter doubles, while its area grows from six square tiles to twenty-four.",
+    "summary": "Line up two edges at one end to see which is longer. Repeating one fixed length along an edge gives a measurement and a unit. You can then describe a shape to someone who has never seen it. Which measurements will they need to reproduce a rectangle, and which to reproduce a circle?",
+    "ready": "Can you count a row of tiles and work out how many tiles there are in three equal rows?",
+    "goal": "Choose units for length, area, volume and angle. Predict how an enlargement changes measurements, and use Pythagoras’ theorem to find a diagonal.",
+    "check": "A rectangle measures three tiles by two. You double its width but keep its height. How many tiles cover it now, and why?",
+    "prereqs": [
+      {
+        "id": "counting",
+        "why": "Counting equal units gives a length. Adding side lengths gives a perimeter, and multiplying rows by columns counts the unit squares in a rectangle."
+      }
+    ],
+    "search": "shape distance angle measurement length perimeter area volume units Euclidean geometry triangles circles symmetry congruence similarity scale right triangles Pythagoras Pythagorean theorem",
+    "topics": [
+      {
+        "title": "Length, area and volume",
+        "text": "Trace the boundary of a shape to measure its perimeter. Cover its face with unit squares to measure area, or fill a solid with unit cubes to measure volume. The shape being measured determines the kind of unit you count."
+      },
+      {
+        "title": "Angles and similarity",
+        "text": "An angle measures a turn. A right angle is a quarter turn, or 90°. Sliding, turning or reflecting a figure preserves its lengths and angles. Enlarging it multiplies all lengths by the same factor. Two figures are similar if such moves and a uniform scaling can bring one onto the other."
+      },
+      {
+        "title": "The diagonal of a rectangle",
+        "text": "A diagonal cuts a rectangle into right triangles. For each triangle, Pythagoras’ theorem says that the squares on the two shorter sides have the same total area as the square on the longest side. A rectangle 3 by 4 therefore has a diagonal of 5, since 3 × 3 + 4 × 4 = 5 × 5."
+      }
+    ]
+  },
+  {
+    "id": "ratios",
+    "title": "Fractions, Ratios & Rates",
+    "stage": 1,
+    "branch": "foundations",
+    "essence": "How can two different pairs of numbers describe the same mixture?",
+    "use": "Mix one measure of concentrate with three measures of water. Concentrate makes up one of four equal measures in the drink. Two measures of concentrate with six of water give the same strength. Written three ways, the fraction of concentrate is 1/4, 0.25 or 25%.",
+    "summary": "Divide a unit into equal parts to measure between whole numbers. Three fourths means three of the four equal parts. A fraction can also compare quantities. Choosing the whole matters. The fraction of a drink that is concentrate answers a different question from the number of measures of water per measure of concentrate.",
+    "ready": "Can you share twelve objects equally among three people and explain how many each receives?",
+    "goal": "Locate signed numbers and fractions on a number line, connect fractions to decimals and percentages, and use unit rates to scale or compare quantities.",
+    "check": "You mix three measures of concentrate with nine of water. Why is the drink one quarter concentrate even though the ratio of concentrate to water is one to three?",
+    "prereqs": [
+      {
+        "id": "counting",
+        "why": "Equal sharing gives a fraction its meaning. Counting equal groups explains why multiplying both terms of a ratio preserves it."
+      }
+    ],
+    "search": "fractions decimals percentages number line integers negative signed numbers rational numbers division ratio proportion scaling unit rate speed",
+    "topics": [
+      {
+        "title": "A signed number line",
+        "text": "Place zero at a reference point, for instance sea level. Units to the right count positive values and units to the left count negative ones. Halfway between −2 and −1 is −1.5. Moving three units to the right from −2 gives 1."
+      },
+      {
+        "title": "Equivalent fractions",
+        "text": "Split each half into two equal pieces and one half becomes two quarters. This explains why 1/2 + 1/4 = 2/4 + 1/4 = 3/4. The same number written in tenths and hundredths is 0.75. Written per hundred, it is 75%."
+      },
+      {
+        "title": "Ratios and unit rates",
+        "text": "Multiplying both quantities by the same factor preserves their ratio. A unit rate compares with one unit of the second quantity. Travelling 90 km in 2 hours gives an average rate of 45 km per hour."
+      }
+    ]
+  },
+  {
+    "id": "equations",
+    "title": "Algebra & Equations",
+    "stage": 2,
+    "branch": "algebra",
+    "essence": "How can a letter stand for any distance in one sentence and a particular distance in the next?",
+    "use": "One fare starts at 4 and adds 2 per kilometre. Another starts at 10 and adds 1 per kilometre. For a trip of x kilometres the fares are 4 + 2x and 10 + x. Setting them equal gives x = 6. The point (6, 16) lies on both fare lines because both trips cost 16 there.",
+    "summary": "A letter can stand for a number. An expression gives a calculation, while an equation says that two expressions have the same value. Subtracting the same quantity from both sides preserves their equality. This lets you turn a question about an unknown number into one you can answer.",
+    "ready": "Can you use a starting charge and a price per kilometre to work out a fare for a particular distance?",
+    "goal": "Rearrange formulas, solve linear equations and inequalities, and solve simple quadratic equations. Locate the solutions of simultaneous linear equations on a graph.",
+    "check": "Suppose the second fare starts at 12 and still adds 1 per kilometre. At what distance are the fares equal now, and how can you verify your answer in both formulas?",
+    "prereqs": [
+      {
+        "id": "ratios",
+        "why": "A unit rate becomes the coefficient in a formula such as fare = starting charge + rate × distance. Fractions and signed numbers let you solve for unknown values."
+      }
+    ],
+    "search": "school algebra expressions symbols variables substitution equations equality inequalities plane coordinates systems simultaneous linear equations powers roots expansion factorisation complex numbers imaginary unit conjugates complex arithmetic",
+    "topics": [
+      {
+        "title": "Powers, roots and quadratics",
+        "text": "The power x² means x × x. Both 3 and −3 square to 9, so x² = 9 has two solutions. The radical √9 names the nonnegative square root, 3. Factoring solves other quadratic equations too. Since x² − x = x(x − 1), its zeros are 0 and 1."
+      },
+      {
+        "title": "Inequalities",
+        "text": "An inequality orders two quantities. When a fare is at most 16, it can equal 16 or fall below it. The condition 4 + 2x ≤ 16 gives x ≤ 6. Multiplication by a negative number reverses order, as 2 \u003c 6 but −2 > −6."
+      },
+      {
+        "title": "Coordinates and simultaneous equations",
+        "text": "The first number of a coordinate pair locates a point horizontally and the second vertically. Plot distance across and fare up. Each fare formula traces a line, and every common point of the two lines gives a pair that satisfies both equations."
+      },
+      {
+        "title": "Complex numbers",
+        "text": "The equation x² = −1 has solutions once we introduce i with i² = −1. A complex number a + bi is the point (a, b) in the plane. Multiplication uses the usual expansion rules. For instance, (1 + i)(1 − i) = 1 − i² = 2. The two factors are complex conjugates."
+      }
+    ]
+  },
+  {
+    "id": "data-chance",
+    "title": "Data & Chance",
+    "stage": 2,
+    "branch": "probability",
+    "essence": "When does a larger count represent a smaller share?",
+    "use": "Three of ten recorded journeys on route A ran late. On route B four of twenty ran late. A bar chart of counts makes B look worse. Using all journeys on each route as the denominator gives delay rates of 30% for A and 20% for B.",
+    "summary": "Record one observation for each case. A table or chart can show how often each value occurs. A proportion can describe what happened in a sample. To estimate a future chance from it, ask how well that sample represents future cases.",
+    "ready": "Can you express three out of ten as a fraction or a percentage?",
+    "goal": "Read and compare distributions, choose a summary for a set of measurements, and distinguish an observed frequency from a probability calculated under assumptions.",
+    "check": "Two more journeys on route B run late. What fraction of its twenty-two journeys were delayed, and which route now has the higher recorded delay rate?",
+    "prereqs": [
+      {
+        "id": "ratios",
+        "why": "A frequency becomes a proportion when you divide by the total. Using the same unit, such as a percentage, lets you compare samples of different sizes."
+      }
+    ],
+    "search": "data statistics charts frequency distributions histogram mean median range variation variability descriptive statistics sampling sample space randomness elementary probability proportions",
+    "topics": [
+      {
+        "title": "Centre and spread",
+        "text": "Three waits of 2, 3 and 7 minutes total 12 minutes. If shared equally they would average 4 minutes each, the mean. The middle ordered value is 3, the median. With an even number of values, average the middle two. The range is the longest wait minus the shortest, or 5 minutes."
+      },
+      {
+        "title": "Outcomes in a model",
+        "text": "If a six-sided die is fair, all six faces have equal chance. Three show even numbers, so the probability of an even result is 3/6. In six actual throws the number of even results can differ from three."
+      },
+      {
+        "title": "Conditional probability",
+        "text": "Choose one of the recorded journeys at random, giving each the same chance. If you know it was delayed, only seven journeys remain possible, four of them on B. The chance of B given a delay is 4/7. If you know the route was B, the chance of a delay is 4/20. The information changes which journeys count in the denominator."
+      }
+    ]
+  },
+  {
+    "id": "functions",
+    "title": "Functions, Graphs & Trigonometry",
+    "stage": 3,
+    "branch": "analysis",
+    "essence": "How much can the shape of a graph tell you about the rule that produced it?",
+    "use": "Mark a point on the rim of a wheel. Its horizontal and vertical positions repeat after each turn. On a circle of radius one, a point starting at the right and turning anticlockwise has coordinates (cos θ, sin θ) after an angle θ. Plotting its height against the angle traces a sine wave. One radian sweeps out an arc of length one on this circle. A full turn is 2π radians.",
+    "summary": "A function gives exactly one output for each allowed input. A table lists input-output pairs, and a graph places them in the plane. Looking at how the output responds to equal steps in the input often tells you which kind of rule you are seeing.",
+    "ready": "Can you plot an ordered pair, rearrange a formula and describe a quarter turn?",
+    "goal": "Move among formulas, tables and graphs for linear, quadratic, exponential, logarithmic and trigonometric functions. Read slope as a rate and use the unit circle to explain periodicity.",
+    "check": "A point on the unit circle starts at the right, at height zero. During one anticlockwise turn, at which quarter turns is its height highest, lowest and back at zero? Use those points to sketch one cycle of sine.",
+    "prereqs": [
+      {
+        "id": "equations",
+        "why": "Formulas produce input-output pairs, and coordinates put those pairs on a graph. Solving an equation recovers the inputs that give a chosen output."
+      },
+      {
+        "id": "measurement",
+        "why": "Angles measure rotation, and similar right triangles explain why the trigonometric ratios for an angle stay the same as a triangle changes size."
+      }
+    ],
+    "search": "precalculus functions graphs polynomials quadratics powers radicals logarithms exponentials inverse functions transformations average rate slope sequences trigonometry right triangles radians unit circle sine cosine tangent",
+    "topics": [
+      {
+        "title": "Lines and quadratics",
+        "text": "Adding 1 to x always adds 2 to the value of 4 + 2x, so its graph is a straight line. The square function y = x² takes values 0, 1, 4 and 9 at inputs 0, 1, 2 and 3. Its increases grow, and opposite inputs have the same square. Its graph is a parabola."
+      },
+      {
+        "title": "Exponentials and logarithms",
+        "text": "For y = 2ˣ, adding 1 to the input doubles the output. A logarithm reverses that question. Since 2³ = 8, the base-two logarithm of 8 is 3."
+      },
+      {
+        "title": "Triangles and the unit circle",
+        "text": "In a right triangle, divide the side opposite an acute angle by the longest side to find its sine. Use the adjacent leg instead to find its cosine. Similar triangles give the same ratios. On a circle of radius one, these are the vertical and horizontal coordinates of the point at that angle. Their ratio, sine divided by cosine, gives the tangent wherever cosine is nonzero."
+      },
+      {
+        "title": "Average rate of change",
+        "text": "On y = x², moving from x = 1 to x = 3 changes the output from 1 to 9. Divide the rise of 8 by the run of 2. The result, 4, is the slope of the straight line joining the two points."
+      }
+    ]
+  },
   {
     "id": "proofs",
     "title": "Proof Writing",
-    "stage": 0,
+    "stage": 4,
     "branch": "foundations",
     "essence": "Why should a pattern that works for a hundred examples keep working forever?",
     "use": "Build a square from a single tile by adding an L-shaped border at each step. The borders use 3, 5, 7, … tiles. Counting the finished square two ways gives 1 + 3 + ⋯ + (2n − 1) = n².",
     "summary": "A proof explains why a claim follows from its assumptions. Every step has to work for every case the claim covers. One counterexample can show exactly where an argument fails.",
     "ready": "Can you substitute numbers into a formula and give an example of an even integer? You can start here.",
-    "goal": "Write a short proof from definitions, negate a statement correctly and use a counterexample to disprove a claim.",
-    "prereqs": [],
-    "search": "logic introduction to proofs sets relations mathematical reasoning"
+    "goal": "Negate a quantified statement, test a claim about sets or functions with a counterexample, and prove a claim directly, by contradiction or by induction.",
+    "prereqs": [
+      {
+        "id": "equations",
+        "why": "Writing an even integer as 2k lets one calculation stand for every even integer. Algebra gives you a language for general claims and the rules to justify each step."
+      }
+    ],
+    "search": "logic introduction to proofs mathematical reasoning sets subsets preimage bijection equivalence relations quantifiers induction contradiction",
+    "topics": [
+      {
+        "title": "Quantifiers and counterexamples",
+        "text": "For every integer n there is a larger integer m. Choosing m = n + 1 proves this for each n. Reversing the order would claim that one m exceeds every integer n. Taking n = m disproves that claim."
+      },
+      {
+        "title": "Contradiction and induction",
+        "text": "Suppose there were a largest integer N. Then N + 1 would be a larger integer, contradicting the assumption. Induction uses a different argument. The first odd number is 1 = 1². If the first n odd numbers sum to n², adding the next odd number gives n² + 2n + 1 = (n + 1)². Starting at 1, the claim follows for every positive integer."
+      },
+      {
+        "title": "Sets and equivalence relations",
+        "text": "Two integers have the same parity when their difference is even. Each integer has the same parity as itself, swapping the pair preserves parity, and two even differences add to an even difference. These three properties make same parity an equivalence relation. Its classes are the even and the odd integers. Their union is all integers and their intersection is empty."
+      },
+      {
+        "title": "Composition, preimages and bijections",
+        "text": "On the integers let f(n) = n² and g(n) = n + 1. Applying g and then f gives (n + 1)². The preimage of {4} under f is {−2, 2}, the set of all inputs sent to 4. Every integer m has exactly one preimage m − 1 under g. That makes g a bijection."
+      }
+    ]
   },
   {
     "id": "calculus",
     "title": "Single-variable Calculus",
-    "stage": 0,
+    "stage": 4,
     "branch": "analysis",
     "essence": "What can an instant tell you about an entire journey?",
     "use": "A speedometer measures one moment at a time. Integrating its readings reconstructs the distance travelled.",
     "summary": "A derivative measures how fast a quantity changes at an instant. An integral adds up changes over an interval. The fundamental theorem of calculus connects those two operations.",
     "ready": "Can you sketch a quadratic, rearrange an equation and use sine, cosine and exponentials?",
     "goal": "Differentiate and integrate elementary functions, use the fundamental theorem of calculus and test familiar series for convergence.",
-    "prereqs": [],
+    "prereqs": [
+      {
+        "id": "functions",
+        "why": "The slope between two points on a function's graph is an average rate of change. As the interval shrinks, the limiting slope gives the derivative when that limit exists."
+      }
+    ],
     "search": "calculus I II derivatives integrals sequences series"
   },
   {
     "id": "linear",
     "title": "Linear Algebra",
-    "stage": 0,
+    "stage": 4,
     "branch": "algebra",
     "essence": "Which directions survive a transformation unchanged except for scale?",
     "use": "Describe a rotation in any coordinate system, or find the axis that stays fixed while a solid turns.",
     "summary": "A linear transformation is determined by where it sends a handful of basic vectors. Once you know their images, you can work out what happens to every combination of them.",
     "ready": "Can you solve a pair of simultaneous equations and work with coordinates in the plane?",
-    "goal": "Find a basis, describe a linear transformation in coordinates and explain what its eigenvectors tell you.",
-    "prereqs": [],
-    "search": "vectors matrices determinants vector spaces dimension"
+    "goal": "Find bases for the kernel and image of a linear map, compute an orthogonal projection, and interpret the determinant and eigenvectors of a square matrix.",
+    "prereqs": [
+      {
+        "id": "equations",
+        "why": "Solving two linear equations in the plane means finding the coordinates their lines share. Linear algebra uses the same idea to describe solutions in higher dimensions."
+      }
+    ],
+    "search": "vectors matrices determinants vector spaces dimension kernel image inner product orthogonality orthogonal projection determinant trace change of basis invariant subspace",
+    "topics": [
+      {
+        "title": "Kernels and images",
+        "text": "The projection P(x, y) = (x, 0) keeps every vector on the horizontal axis and sends every vector on the vertical axis to zero. The horizontal axis is its image, the vertical axis its kernel. Every vector splits uniquely into a sum from these two subspaces."
+      },
+      {
+        "title": "Inner products and projection",
+        "text": "Project (2, 0) onto the line spanned by (1, 1). The point (1, 1) lies on the line, and the difference (1, −1) has dot product zero with its direction. This perpendicular split gives the closest point on the line."
+      },
+      {
+        "title": "Determinant and trace",
+        "text": "The diagonal matrix with entries 2 and 3 sends (x, y) to (2x, 3y). It stretches a unit square to area 6, its determinant, and the nonzero determinant tells us the map is invertible. Its trace is the sum of its diagonal entries, 5. Both numbers stay the same when the same linear map is written in another basis."
+      }
+    ]
   },
   {
     "id": "number",
     "title": "Elementary Number Theory",
-    "stage": 1,
+    "stage": 5,
     "branch": "algebra",
     "essence": "What patterns survive when you keep only the remainder of a division?",
     "use": "A repeating schedule becomes an equation on a clock. Congruences tell you when several schedules can coincide again.",
     "summary": "Number theory studies the arithmetic of whole numbers. Prime factors tell you what divides a number, while remainders reveal patterns that repeat across infinitely many integers.",
-    "ready": "Can you use the definition of divisibility in a short proof and follow an induction argument?",
-    "goal": "Compute greatest common divisors and use congruences to solve integer equations.",
+    "ready": "If d divides n when n = dk for some integer k, can you show that the sum of two multiples of d is also a multiple of d?",
+    "goal": "Use unique prime factorisation to test divisibility, compute greatest common divisors and solve congruences involving integers.",
     "prereqs": [
       {
         "id": "proofs",
         "why": "Divisibility arguments use definitions, contradiction and induction."
       }
     ],
-    "search": "prime numbers modular arithmetic elementary number theory"
+    "search": "prime numbers modular arithmetic elementary number theory unique prime factorisation factorization fundamental theorem of arithmetic greatest common divisor divisibility",
+    "topics": [
+      {
+        "title": "Unique prime factorisation",
+        "text": "You can split 60 as 6 × 10 or as 4 × 15. Factoring either way gives the same primes, 2 × 2 × 3 × 5. Every integer greater than one has a unique factorisation into primes up to their order. A positive integer divides 60 precisely when its prime factors occur in 60 with at least the required multiplicities."
+      }
+    ]
   },
   {
     "id": "discrete",
     "title": "Discrete Mathematics",
-    "stage": 1,
+    "stage": 5,
     "branch": "discrete",
     "essence": "How can you count an enormous collection without listing everything in it?",
     "use": "To get four blocks east and three north in seven steps, choose which three steps go north. Those choices count every shortest route across the grid.",
     "summary": "Discrete mathematics studies objects you can distinguish and count, such as arrangements, paths and choices. A clever pairing or a rule for building a larger case can reveal the count all at once.",
     "ready": "Can you describe a subset, write down a bijection between two small sets and follow an inductive proof?",
-    "goal": "Choose a counting method, justify a recurrence and prove a combinatorial identity.",
+    "goal": "Count finite choices with and without repetition, justify a recurrence and prove a counting identity by counting the same collection two ways.",
     "prereqs": [
       {
         "id": "proofs",
         "why": "Counting proofs use bijections and induction to justify why a count works."
       }
     ],
-    "search": "combinatorics counting recurrences finite structures"
+    "search": "combinatorics counting recurrences finite structures finite sets ordered choices combinations permutations sampling without replacement double counting incidences",
+    "topics": [
+      {
+        "title": "Ordered and unordered choices",
+        "text": "Choose a chair and a secretary from four people. There are four choices for chair and three remaining choices for secretary, giving 12 assignments. Choosing two members for an unranked committee counts each pair twice in those 12 assignments, so there are six committees."
+      },
+      {
+        "title": "Counting two ways",
+        "text": "At a gathering, add up the number of handshakes each person made. Each handshake contributes to two people's totals. The sum is twice the number of handshakes. The same argument applies to a network, with people as vertices and handshakes as edges."
+      }
+    ]
   },
   {
     "id": "algebra",
     "title": "Abstract Algebra",
-    "stage": 1,
+    "stage": 5,
     "branch": "algebra",
     "essence": "Can a collection of symmetries have a shape of its own?",
     "use": "Turn a square through 90° and then reflect it. Reverse those two moves and a marked corner lands somewhere else. The group records exactly why the order matters.",
@@ -1065,13 +1296,13 @@ html[data-setting="night"] {
   {
     "id": "real",
     "title": "Real Analysis",
-    "stage": 1,
+    "stage": 5,
     "branch": "analysis",
     "essence": "What makes an infinite calculation give a trustworthy answer?",
     "use": "Prove that a continuous function on a closed, bounded interval reaches its highest value even when you cannot locate the point explicitly.",
     "summary": "Real analysis makes the word “approaches” precise. It tells you exactly what error you can allow, how far along a sequence you must go, and which properties survive when you take a limit.",
     "ready": "Can you calculate a limit or derivative and follow a proof with nested “for every” and “there exists” statements?",
-    "goal": "Prove convergence from the definition and justify the hypotheses of the main theorems of single-variable calculus.",
+    "goal": "Prove convergence from the definition, use the least-upper-bound property to show that a Cauchy sequence of real numbers converges, and justify the hypotheses of the main theorems of single-variable calculus.",
     "prereqs": [
       {
         "id": "proofs",
@@ -1087,7 +1318,7 @@ html[data-setting="night"] {
   {
     "id": "multi",
     "title": "Multivariable Calculus",
-    "stage": 1,
+    "stage": 5,
     "branch": "analysis",
     "essence": "Which way is uphill when a function depends on several coordinates?",
     "use": "On a contour map, the gradient at a point of nonzero slope points in the direction of steepest ascent, perpendicular to the contour through that point.",
@@ -1103,12 +1334,18 @@ html[data-setting="night"] {
     "helpful": [
       "linear"
     ],
-    "search": "multivariate calculus vector calculus partial derivatives multiple integrals"
+    "search": "multivariate calculus vector calculus partial derivatives multiple integrals",
+    "topics": [
+      {
+        "title": "Integration by parts in a region",
+        "text": "In the plane, the Laplacian Δu is the sum of the second derivatives in x and y. For smooth functions u and v, with v zero outside a compact set inside the region, integrate by parts once in each variable and add the results. The boundary terms vanish, giving ∫(−Δu)v = ∫∇u · ∇v."
+      }
+    ]
   },
   {
     "id": "graphs",
     "title": "Graph Theory",
-    "stage": 2,
+    "stage": 6,
     "branch": "discrete",
     "essence": "Which journeys are possible once you forget distances and remember only connections?",
     "use": "In a connected network of bridges, count the bridges meeting each piece of land. A walk can cross every bridge exactly once precisely when zero or two land masses have an odd count.",
@@ -1118,7 +1355,7 @@ html[data-setting="night"] {
     "prereqs": [
       {
         "id": "discrete",
-        "why": "Finite counting, recurrences and induction supply the main techniques for elementary graph proofs."
+        "why": "Counting incidences two ways explains why the degrees of a graph sum to twice its number of edges. Induction lets you prove a claim about a tree by removing a leaf."
       }
     ],
     "search": "graphs trees networks connectivity combinatorics"
@@ -1126,25 +1363,35 @@ html[data-setting="night"] {
   {
     "id": "rings",
     "title": "Rings and Fields",
-    "stage": 2,
+    "stage": 6,
     "branch": "algebra",
     "essence": "What happens when you enlarge a number system to make an equation solvable?",
     "use": "Start with real polynomials and impose the rule x² = −1. The resulting quotient ring gives a concrete construction of the complex numbers.",
     "summary": "A ring is a system where you can add, subtract and multiply. A field also lets you divide by any nonzero element. These rules explain which familiar moves in an equation still work in a new setting.",
     "ready": "Can you explain a kernel and form a quotient group using a normal subgroup?",
-    "goal": "Construct a quotient of a polynomial ring and determine when the quotient is a field.",
+    "goal": "Construct a quotient of a polynomial ring, use the quotient to recognise prime and maximal ideals, and adjoin a root of an irreducible polynomial to a field.",
     "prereqs": [
       {
         "id": "algebra",
         "why": "The group-theoretic ideas of kernels, homomorphisms and quotients carry over to rings."
       }
     ],
-    "search": "ring theory field theory polynomial ideals factorization factorisation"
+    "search": "ring theory field theory polynomial ideals factorization factorisation",
+    "topics": [
+      {
+        "title": "Prime and maximal ideals",
+        "text": "A proper ideal in a commutative ring with identity is prime when its quotient is an integral domain, and maximal when its quotient is a field. In the polynomial ring Q[x,y], setting x equal to zero leaves Q[y], a domain. The ideal (x) is prime and lies inside the larger proper ideal (x,y). Setting both variables equal to zero leaves the field Q, so (x,y) is maximal."
+      },
+      {
+        "title": "Adjoining a root",
+        "text": "In Q[x]/(x² − 2), the class α of x satisfies α² = 2. The polynomial x² − 2 is irreducible over the rational numbers because it is quadratic and has no rational root. The quotient is therefore a field. Each of its elements has a unique form a + bα with a and b rational."
+      }
+    ]
   },
   {
     "id": "topology",
     "title": "Point-set Topology",
-    "stage": 2,
+    "stage": 6,
     "branch": "geometry",
     "essence": "Which features of a space survive every continuous deformation with a continuous inverse?",
     "use": "Remove any point from a circle and the rest stays connected. Remove an interior point from a line segment and it splits in two. That difference proves the two spaces cannot be homeomorphic.",
@@ -1165,12 +1412,12 @@ html[data-setting="night"] {
   {
     "id": "complex",
     "title": "Complex Analysis",
-    "stage": 2,
+    "stage": 6,
     "branch": "analysis",
     "essence": "How much can the boundary of a region reveal about everything inside it?",
     "use": "If a function is holomorphic on and inside a circle, its value at the centre is the average of its values around the circumference. Knowing the boundary can determine the whole interior.",
     "summary": "A complex derivative must agree no matter which direction you approach from in the plane. That demand is so strong that a function differentiable throughout an open region has a power series near every point.",
-    "ready": "Can you follow a proof about limits and integrate along a parametrised curve in the plane?",
+    "ready": "Can you multiply numbers of the form a + bi, follow a proof about limits and integrate along a parametrised curve in the plane?",
     "goal": "Use Cauchy’s integral formula to study a holomorphic function and residues to evaluate a contour integral.",
     "prereqs": [
       {
@@ -1187,7 +1434,7 @@ html[data-setting="night"] {
   {
     "id": "measure",
     "title": "Measure Theory",
-    "stage": 2,
+    "stage": 6,
     "branch": "analysis",
     "essence": "How can a set be everywhere dense yet occupy no length at all?",
     "use": "The rational numbers meet every interval. Covering them with intervals of arbitrarily small total length shows that their Lebesgue measure is zero.",
@@ -1200,12 +1447,18 @@ html[data-setting="night"] {
         "why": "Suprema, countable limits and the limitations of Riemann integration motivate Lebesgue measure and integration."
       }
     ],
-    "search": "Lebesgue integration measurable functions dominated convergence"
+    "search": "Lebesgue integration measurable functions dominated convergence",
+    "topics": [
+      {
+        "title": "Square-integrable functions",
+        "text": "A measurable function f is square-integrable if the integral of |f|² is finite. For f(x) = x on [0, 1], that integral is 1/3, so its L² norm is √(1/3). Functions that agree except on a set of measure zero represent the same element of L²."
+      }
+    ]
   },
   {
     "id": "several",
     "title": "Multivariable Analysis",
-    "stage": 2,
+    "stage": 6,
     "branch": "analysis",
     "essence": "When does a nonlinear system behave like its linear approximation?",
     "use": "Suppose a continuously differentiable map has an invertible Jacobian at a point. The inverse function theorem guarantees that nearby outputs determine a unique nearby input.",
@@ -1231,32 +1484,43 @@ html[data-setting="night"] {
   {
     "id": "probability",
     "title": "Probability",
-    "stage": 2,
+    "stage": 6,
     "branch": "probability",
     "essence": "How should a prediction change when you learn that another event occurred?",
-    "use": "In a three-door game, a host always reveals a losing door after your first choice. If the prize was placed uniformly at random, switching wins with probability two thirds.",
+    "use": "A prize is equally likely to be behind any of three doors. Pick one. The host knows where the prize is, always opens an unchosen losing door and always offers a switch. Switching wins exactly when your first choice missed, which happens two times out of three.",
     "summary": "Probability assigns weights to possible outcomes. Those weights tell you how often an event should occur, what to expect on average, and how to revise a prediction when new information arrives.",
-    "ready": "Can you count outcomes with and without replacement and evaluate a definite integral?",
-    "goal": "Choose a distribution for a simple model, calculate conditional probabilities and find expectations using sums or integrals.",
+    "ready": "Can you list the outcomes of two coin tosses, express a chance as a fraction and evaluate a definite integral?",
+    "goal": "Choose a distribution for a simple model, calculate conditional probabilities, test independence and find expectations using sums or integrals.",
     "prereqs": [
       {
-        "id": "discrete",
-        "why": "Counting and finite sums underpin discrete sample spaces and distributions."
+        "id": "data-chance",
+        "why": "Counting outcomes and restricting a sample to a known event give the first models for probability and conditioning."
       },
       {
         "id": "calculus",
-        "why": "Densities, continuous distributions and expectations require integration."
+        "why": "Integrating a density over an interval gives its probability. Weighting each value by its density and integrating gives its expectation when the integral exists."
       }
     ],
     "helpful": [
+      "discrete",
       "multi"
     ],
-    "search": "elementary probability random variables distribution expectation"
+    "search": "elementary probability random variables distribution expectation",
+    "topics": [
+      {
+        "title": "Counting outcomes and independence",
+        "text": "Each of two coin tosses has two possible results, giving four ordered outcomes. If the coin is fair and the tosses are independent, every pair has probability one quarter. Conditioning on heads on the first toss leaves the chance of heads on the second at one half."
+      },
+      {
+        "title": "Conditional expectation",
+        "text": "Roll a fair die and learn that the result is even. The remaining values 2, 4 and 6 each have conditional probability one third, so the conditional mean is 4. With unequal probabilities, multiply each possible value by its conditional probability and sum the products."
+      }
+    ]
   },
   {
     "id": "galois",
     "title": "Galois Theory",
-    "stage": 3,
+    "stage": 7,
     "branch": "algebra",
     "essence": "Can the symmetries among an equation’s roots explain which formulas are possible?",
     "use": "The symmetries of a quadratic permit a formula using arithmetic and square roots. The groups that occur for some quintics explain why no formula using arithmetic and radicals can solve them all.",
@@ -1278,7 +1542,7 @@ html[data-setting="night"] {
   {
     "id": "algtop",
     "title": "Algebraic Topology",
-    "stage": 3,
+    "stage": 7,
     "branch": "geometry",
     "essence": "Can a loop shrink to a point without ever leaving its space?",
     "use": "Wind a loop once around a circle. Its winding number survives continuous deformations and prevents it from shrinking away.",
@@ -1292,7 +1556,7 @@ html[data-setting="night"] {
       },
       {
         "id": "algebra",
-        "why": "The fundamental group is an invariant, and continuous maps induce group homomorphisms."
+        "why": "Joining loops gives a group operation. Group homomorphisms let you describe what a continuous map does to those loops."
       }
     ],
     "search": "homotopy fundamental group covering spaces"
@@ -1300,7 +1564,7 @@ html[data-setting="night"] {
   {
     "id": "differential",
     "title": "Differential Geometry",
-    "stage": 3,
+    "stage": 7,
     "branch": "geometry",
     "essence": "How do you take a derivative on a curved space with no single coordinate grid?",
     "use": "Longitude breaks down at the poles. Overlapping coordinate charts let you describe a traveller’s motion smoothly across the whole globe. At each instant, the velocity lies in the local tangent plane.",
@@ -1322,28 +1586,25 @@ html[data-setting="night"] {
   {
     "id": "functional",
     "title": "Functional Analysis",
-    "stage": 3,
+    "stage": 7,
     "branch": "analysis",
     "essence": "What if a whole function were a single point in a vector space?",
     "use": "Choose a finite collection of waveforms to approximate a signal. Projecting the signal onto their span gives the combination with the smallest mean-square error.",
-    "summary": "Functions can be added, scaled and given a notion of distance, just like vectors. Functional analysis studies these spaces and the operations on them, even when infinitely many independent directions are needed.",
-    "ready": "Can you prove that a sequence is Cauchy, check continuity in a metric space and find the kernel of a linear map?",
+    "summary": "Functions can be added, scaled and given a notion of distance, just like vectors. A norm gives the distance between two vectors as the norm of their difference. A normed space is complete if every Cauchy sequence has a limit in the space. A complete space whose norm comes from an inner product is a Hilbert space.",
+    "ready": "Can you explain why a Cauchy sequence of real numbers converges, find the kernel of a linear map and project a vector onto a line?",
     "goal": "Prove that a linear operator is bounded and use completeness or orthogonality to analyse an infinite-dimensional example.",
     "prereqs": [
       {
         "id": "real",
-        "why": "Estimates, series and limiting arguments are central to convergence in a normed space."
+        "why": "Estimates and Cauchy sequences let you reason about convergence and completeness when a norm measures the distance between vectors."
       },
       {
         "id": "linear",
-        "why": "The objects of study are vector spaces, inner products and linear operators."
-      },
-      {
-        "id": "topology",
-        "why": "The metric-space part supplies the continuity, compactness and completeness used in Banach and Hilbert spaces."
+        "why": "Linear maps, inner products and orthogonal projections supply finite-dimensional examples of operators and Hilbert-space geometry."
       }
     ],
     "helpful": [
+      "topology",
       "measure"
     ],
     "search": "Banach Hilbert normed spaces operators"
@@ -1352,13 +1613,13 @@ html[data-setting="night"] {
     "id": "random",
     "title": "Measure-theoretic Probability",
     "short": "Advanced Probability",
-    "stage": 3,
+    "stage": 7,
     "branch": "probability",
     "essence": "What does it mean for a sequence of random outcomes to settle down?",
     "use": "Give a precise meaning to the claim that the fraction of heads approaches one half for almost every infinite sequence of fair independent tosses.",
     "summary": "Measure theory gives probability a language for experiments with infinitely many possible outcomes. It distinguishes different senses of convergence and defines an expectation even when listing all possible outcomes is impossible.",
     "ready": "Can you explain independence and expectation, and apply dominated convergence to an integral?",
-    "goal": "Distinguish almost sure convergence from convergence in probability and justify a limit of expectations.",
+    "goal": "Distinguish almost sure convergence from convergence in probability, justify limits of expectations and characterise a conditional expectation from the information available.",
     "prereqs": [
       {
         "id": "measure",
@@ -1369,29 +1630,41 @@ html[data-setting="night"] {
         "why": "Conditioning, independence and distributions provide the probabilistic questions that the new machinery answers."
       }
     ],
-    "search": "advanced probability measure theoretic probability convergence random variables"
+    "search": "advanced probability measure theoretic probability convergence random variables",
+    "topics": [
+      {
+        "title": "Conditioning on information",
+        "text": "For an integrable random variable X, a conditional expectation given a sigma-algebra is a random variable Y measurable with respect to that sigma-algebra. On each event in it, the integrals of X and Y agree. For a finite partition, Y is the conditional mean on each cell of positive probability."
+      }
+    ]
   },
   {
     "id": "commutative",
     "title": "Commutative Algebra",
-    "stage": 3,
+    "stage": 7,
     "branch": "algebra",
     "essence": "What can you learn about an entire ring by examining it near a single prime ideal?",
     "use": "Zoom in algebraically on a point of a polynomial curve. Localisation makes functions that are nonzero there invertible and keeps the behaviour near that point in view.",
     "summary": "In a commutative ring, the order of multiplication makes no difference. Its ideals let you impose equations consistently. Prime ideals identify places where you can examine the ring’s local behaviour.",
     "ready": "Can you form a quotient ring and distinguish a prime ideal from a maximal ideal?",
-    "goal": "Localise a polynomial ring at a prime ideal and interpret what becomes invertible.",
+    "goal": "Localise a polynomial ring at a prime ideal and explain what becomes invertible. Find the kernel and image of a module map and identify the quotient by its kernel.",
     "prereqs": [
       {
         "id": "rings",
         "why": "Ideals, ring homomorphisms and quotients are the objects that localisation and module theory refine."
+      }
+    ],
+    "topics": [
+      {
+        "title": "Modules and quotients",
+        "text": "A module is an abelian group whose elements can be scaled by elements of a ring, with the usual rules for adding and multiplying scalars. The integers form a module over themselves. The map sending an integer to its residue modulo 3 preserves addition and integer scaling. Its kernel is the submodule 3Z of multiples of three. In the quotient Z/3Z, two integers represent the same element exactly when their difference belongs to 3Z. The three resulting classes give the image of the map."
       }
     ]
   },
   {
     "id": "representation",
     "title": "Representation Theory",
-    "stage": 3,
+    "stage": 7,
     "branch": "algebra",
     "essence": "Can a symmetry be understood by watching how it moves vectors?",
     "use": "Let the rotations and reflections of a triangle permute three coordinates. The resulting space splits into a fixed line and a moving plane, revealing two simpler pieces of the action.",
@@ -1412,7 +1685,7 @@ html[data-setting="night"] {
   {
     "id": "fourier",
     "title": "Fourier Analysis",
-    "stage": 3,
+    "stage": 7,
     "branch": "analysis",
     "essence": "How can smooth waves add up to a signal with a sharp corner?",
     "use": "Reconstruct a periodic triangular wave by adding one harmonic at a time. The coefficient of each sine or cosine measures how much of that frequency is present.",
@@ -1433,7 +1706,7 @@ html[data-setting="night"] {
   {
     "id": "algnumber",
     "title": "Algebraic Number Theory",
-    "stage": 4,
+    "stage": 8,
     "branch": "algebra",
     "essence": "What becomes of prime factorisation when the integers grow into a larger number system?",
     "use": "In the Gaussian integers, 5 splits as (2 + i)(2 − i). Follow how ordinary primes split, remain prime or ramify in a number field.",
@@ -1459,7 +1732,7 @@ html[data-setting="night"] {
   {
     "id": "alggeom",
     "title": "Algebraic Geometry",
-    "stage": 4,
+    "stage": 8,
     "branch": "algebra",
     "essence": "How much of a geometric shape is written into the polynomials that vanish on it?",
     "use": "The equations xy = 0 and y² = x³ produce a crossing and a cusp. Their coordinate rings let you study these singular points with algebra.",
@@ -1480,7 +1753,7 @@ html[data-setting="night"] {
   {
     "id": "riemannian",
     "title": "Riemannian Geometry",
-    "stage": 4,
+    "stage": 8,
     "branch": "geometry",
     "essence": "How could an inhabitant of a surface detect its curvature without stepping outside it?",
     "use": "Walk north from the equator to the pole, turn 90°, return to the equator, then follow it home. Your triangle has three right angles. Its angle sum reveals the sphere’s curvature.",
@@ -1497,7 +1770,7 @@ html[data-setting="night"] {
   {
     "id": "difftop",
     "title": "Differential Topology",
-    "stage": 4,
+    "stage": 8,
     "branch": "geometry",
     "essence": "When two smooth shapes meet, what makes their intersection survive a small nudge?",
     "use": "Two crossing curves in the plane continue to cross under small local perturbations. Tangent curves can separate. Transversality captures the difference and extends it to higher dimensions.",
@@ -1515,7 +1788,7 @@ html[data-setting="night"] {
     "id": "liegroups",
     "title": "Lie Groups and Lie Algebras",
     "short": "Lie Groups",
-    "stage": 4,
+    "stage": 8,
     "branch": "geometry",
     "essence": "How can tiny motions around the identity reveal the structure of a continuous group of symmetries?",
     "use": "An infinitesimal rotation is a skew-symmetric matrix. Its matrix exponential traces a one-parameter family of genuine rotations, turning a tangent vector into a continuous motion.",
@@ -1536,28 +1809,37 @@ html[data-setting="night"] {
   {
     "id": "homology",
     "title": "Homology Theory",
-    "stage": 4,
+    "stage": 8,
     "branch": "geometry",
     "essence": "When is a closed loop the boundary of something that actually lies in the space?",
     "use": "Triangulate a torus, turn edge and face boundaries into matrices, and recover two independent one-dimensional holes from their kernels and images.",
     "summary": "Homology measures holes by comparing two kinds of objects that have no boundary. Some loops enclose a collection of faces in the space. Others do not, and their surviving classes record one-dimensional holes.",
-    "ready": "Can you reason about homotopy, form a quotient group and compute the kernel and image of a matrix?",
-    "goal": "Construct a simplicial chain complex and calculate its homology over a field by linear algebra.",
+    "ready": "Can you describe a circle as an interval with its ends identified, and find the kernel and image of a matrix?",
+    "goal": "Construct a simplicial chain complex, calculate its homology over a field, and use homotopy invariance to compare spaces.",
     "prereqs": [
       {
-        "id": "algtop",
-        "why": "The course uses homotopy invariance and induced maps to compare spaces, extending familiar ideas from the fundamental group."
+        "id": "topology",
+        "why": "Gluing vertices, edges and faces produces a topological space. Continuous maps give a way to compare the spaces whose holes you want to count."
       },
       {
         "id": "linear",
-        "why": "Kernels, images and quotients of vector spaces compute homology over a field."
+        "why": "A boundary matrix records where each edge or face ends. Its kernel gives the cycles, and the image of the next boundary matrix identifies which cycles bound."
+      }
+    ],
+    "helpful": [
+      "algtop"
+    ],
+    "topics": [
+      {
+        "title": "The edge of a triangle",
+        "text": "Orient three edges around a triangle and add them. At each vertex one edge arrives and one leaves, so the sum has boundary zero. On the outline alone this cycle represents a hole. Add the triangular face and that same cycle becomes its boundary, so its homology class is zero."
       }
     ]
   },
   {
     "id": "harmonic",
     "title": "Harmonic Analysis",
-    "stage": 4,
+    "stage": 8,
     "branch": "analysis",
     "essence": "What becomes of a frequency spectrum when the original signal never repeats?",
     "use": "A pulse on the real line has a continuous range of frequencies. Convolving it with a Gaussian damps the high frequencies and smooths the pulse.",
@@ -1578,28 +1860,37 @@ html[data-setting="night"] {
   {
     "id": "stochastic",
     "title": "Stochastic Processes",
-    "stage": 4,
+    "stage": 8,
     "branch": "probability",
     "essence": "What can the rule for a single random step tell you about an entire future?",
-    "use": "Follow a random walk until it first hits a boundary. Transition probabilities and martingales give two ways to calculate the chance of hitting the left boundary first.",
+    "use": "Start a walk at 1 on the integers from 0 to 3. At each step toss a fair coin independently to move one unit left or right. Stop on reaching either endpoint. Conditioning on the first step gives the chance of reaching 3 first. The position is also a martingale, which gives a second way to find the same probability.",
     "summary": "A stochastic process is a family of random quantities evolving together in time. Its rules describe the probabilities of whole paths, including how future outcomes depend on what has happened so far.",
-    "ready": "Can you condition an expectation on past information and calculate powers of a transition matrix?",
-    "goal": "Find hitting probabilities for a finite Markov chain and justify a stopping-time argument in a bounded example.",
+    "ready": "Can you find the average payoff given one event in a finite experiment and multiply a matrix by a vector?",
+    "goal": "Find hitting probabilities for a finite Markov chain and justify a stopping-time argument for a fair game stopped by a fixed deadline.",
     "prereqs": [
       {
-        "id": "random",
-        "why": "This route includes martingales and stopping times, which use conditional expectation and measure-theoretic convergence."
+        "id": "probability",
+        "why": "Conditioning on the first step gives equations for hitting probabilities. Conditional expectations describe a fair game given the steps observed so far."
       },
       {
         "id": "linear",
-        "why": "Transition matrices, powers and stationary vectors describe finite-state Markov chains."
+        "why": "Matrix multiplication combines successive transitions, and solving simultaneous linear equations gives the chance of reaching one state before another."
+      }
+    ],
+    "helpful": [
+      "random"
+    ],
+    "topics": [
+      {
+        "title": "Stopping a fair walk",
+        "text": "Stop the walk at its first boundary hit or after n steps, whichever comes first. Each step before the deadline has mean increment zero, so the expected final position is 1. Without a deadline the hitting time has no fixed upper bound. From either interior state, half the next steps reach a boundary. The chance of still walking after n steps is (1/2)ⁿ. Positions stay between 0 and 3, so removing the deadline changes the expected position by at most 3 × (1/2)ⁿ. In the limit the mean is still 1. The endpoint is 0 or 3, so the chance of reaching 3 is 1/3."
       }
     ]
   },
   {
     "id": "analyticnumber",
     "title": "Analytic Number Theory",
-    "stage": 4,
+    "stage": 8,
     "branch": "algebra",
     "essence": "How can a function of a complex variable reveal where the prime numbers lie?",
     "use": "For real s greater than 1, the zeta function is both a sum over all positive integers and a product over all primes. That identity lets analysis probe the distribution of primes.",
@@ -1620,33 +1911,38 @@ html[data-setting="night"] {
   {
     "id": "homological",
     "title": "Homological Algebra",
-    "stage": 5,
+    "stage": 9,
     "branch": "algebra",
     "essence": "What information survives when algebraic objects are arranged in a sequence of maps?",
     "use": "Break a chain complex into simpler pieces. A long exact sequence transfers information between their homology groups and turns a large calculation into smaller ones.",
     "summary": "Arrange algebraic objects in a sequence of maps where two successive maps compose to zero. Homology measures exactly which elements are killed by the next map without having come from the previous one.",
-    "ready": "Can you compute homology from a boundary map and work with submodules and quotient modules?",
+    "ready": "Can you find the kernel and image of a module homomorphism and form the quotient by a submodule?",
     "goal": "Extract the long exact sequence in homology from a short exact sequence of chain complexes and use it in an example.",
     "prereqs": [
       {
         "id": "commutative",
-        "why": "Modules, module homomorphisms and quotients provide the algebraic objects used in this route."
-      },
+        "why": "Boundary maps are module homomorphisms. Because two successive maps compose to zero, the image of the first lies in the kernel of the second, and the quotient of those submodules gives homology."
+      }
+    ],
+    "helpful": [
+      "homology"
+    ],
+    "topics": [
       {
-        "id": "homology",
-        "why": "Concrete chain complexes and cycles modulo boundaries supply examples for the abstract constructions."
+        "title": "Exactness at one term",
+        "text": "Map Z to Z by doubling, then map Z to Z/2Z by taking parity. The composite is zero. At the middle term, the second map kills the even integers, exactly the image of the first map. The sequence is exact there and its middle homology is zero. If the first map instead multiplies by four, its image is 4Z. The middle homology is then 2Z/4Z, with two classes represented by 0 and 2."
       }
     ]
   },
   {
     "id": "derham",
     "title": "de Rham Cohomology",
-    "stage": 5,
+    "stage": 9,
     "branch": "geometry",
     "essence": "Can an integral around a loop detect a hole that every local calculation misses?",
     "use": "On a punctured plane, the angular one-form is closed and integrates to 2π around the unit circle. It cannot be the derivative of a globally defined real-valued potential.",
     "summary": "A differential form is something you can integrate along a curve, across a surface or over a higher-dimensional region. De Rham cohomology detects when a form has local potentials that cannot be joined into one global potential.",
-    "ready": "Can you calculate in smooth coordinate charts, orient a boundary and explain why a cycle can represent a homology class?",
+    "ready": "Can you calculate in a smooth coordinate chart, integrate along a parametrised curve and explain when two cycles represent the same homology class?",
     "goal": "Compute a nonzero period, show that a closed form is not exact, and relate the result to a homology class.",
     "prereqs": [
       {
@@ -1663,25 +1959,42 @@ html[data-setting="night"] {
     "id": "elliptic",
     "title": "Elliptic Partial Differential Equations",
     "short": "Elliptic PDE",
-    "stage": 5,
+    "stage": 9,
     "branch": "analysis",
     "essence": "If you know the temperature along the edge of a plate, can you recover the steady temperature everywhere inside?",
     "use": "On a disk with no internal heat sources, boundary temperatures determine a unique harmonic temperature field. The Poisson kernel tells you exactly how much each boundary point contributes.",
     "summary": "Elliptic equations describe spatial balance. In the simplest example, a harmonic function’s value at a point equals its average around every sufficiently small circle. Such local rules link the interior of a region to its boundary.",
-    "ready": "Can you compute a Laplacian, use integration by parts and interpret a Fourier transform in L²?",
+    "ready": "Can you compute a Laplacian, integrate by parts in a region, and explain how an integral of a square defines an L² norm?",
     "goal": "Formulate a weak Dirichlet problem and prove uniqueness of its solution using an energy estimate.",
     "prereqs": [
       {
-        "id": "several",
-        "why": "Gradients, the Laplacian and multivariable integration by parts are the local calculus of elliptic equations."
+        "id": "multi",
+        "why": "Integration by parts moves one derivative from the unknown function to a test function and turns the Laplacian into a product of gradients."
+      },
+      {
+        "id": "measure",
+        "why": "Integrating the squared length of a weak gradient gives its energy. Square-integrable functions and their weak derivatives are considered up to equality almost everywhere."
       },
       {
         "id": "functional",
-        "why": "Hilbert spaces, bounded operators and duality underpin the variational formulation of weak solutions."
+        "why": "Functions with zero boundary values and square-integrable weak derivatives form a Hilbert space with the gradient inner product on a bounded smooth region. This inner product measures the energy of the difference of two solutions."
+      }
+    ],
+    "helpful": [
+      "harmonic"
+    ],
+    "topics": [
+      {
+        "title": "Weak derivatives and the Dirichlet problem",
+        "text": "A weak derivative satisfies the integration-by-parts identity against every smooth, compactly supported test function. For −Δu = f on a bounded smooth region with u zero on the boundary, seek u in H¹₀, the closure of smooth compactly supported functions in the norm that measures both the function and its gradient in L². The weak equation is ∫∇u · ∇v = ∫fv for every v in H¹₀, with f in L²."
       },
       {
-        "id": "harmonic",
-        "why": "The Fourier transform and its L² identity are used for constant-coefficient equations and Sobolev estimates."
+        "title": "Uniqueness from energy",
+        "text": "If two solutions have the same forcing and boundary values, their difference w lies in H¹₀. Test the difference equation with w. This gives ∫|∇w|² = 0. Poincaré’s inequality bounds the L² norm of w by a constant times the L² norm of its gradient, so w is zero almost everywhere."
+      },
+      {
+        "title": "Fourier methods for constant coefficients",
+        "text": "For a smooth, rapidly decreasing function on the plane, taking the Fourier transform turns each derivative into multiplication by a frequency factor. In angular-frequency coordinates the negative Laplacian becomes multiplication by |ξ|²."
       }
     ]
   }
@@ -1698,6 +2011,15 @@ const mathAtlasGlyphs = (() => {
   const dots = (...points) => points.map(([x,y,r]) => dot(x,y,r)).join('');
 
   return {
+    counting: dots([6,8],[13,8],[20,8],[27,8],[6,16],[13,16],[20,16],[27,16],[6,24],[13,24],[20,24],[27,24]),
+    measurement: wash('M5 6h22v13H5Z') + path('M5 23v4h22v-4') + fine('M10.5 24v3m5.5-5v5m5.5-3v3'),
+    // The same whole divided into halves and quarters.
+    ratios: path('M4 6h24v7H4ZM4 19h24v7H4Z') + fine('M16 6v7m-6 6v7m6-7v7m6-7v7') +
+      path('M4 6h12v7H4ZM4 19h12v7H4Z', 'fill="currentColor" fill-opacity=".4"'),
+    equations: path('M6 9h20M16 6v21m-5 0h10') + fine('M7 9 3 19h8L7 9Zm18 0-4 10h8L25 9Z') +
+      wash('M3 19h8a4.2 4.2 0 0 1-8 0Zm18 0h8a4.2 4.2 0 0 1-8 0Z') + dot(16,9,1.8),
+    functions: fine('M3 16h26M5 27V5') + path('M5 16c3-12 8.5-12 11 0s8.5 12 11 0'),
+    'data-chance': fine('M3 26h26') + wash('M5 25V15h4v10Zm9 0V6h4v19Zm9 0V11h4v14Z'),
     // Two inference rules, with the last claim closed by a QED square.
     proofs: path('M4 13h12m-9 4h6m2-4h11m-9 4h7M8 21h16m-11 4h6') +
       path('M6 9l2-4 2 4m1-3 2 2 2-2m4 3 2-4 2 4M23 23h4v4h-4z'),
@@ -1973,6 +2295,108 @@ const mathVisions = (() => {
   ];
   add('differential',stagesOfFigure[2],surface);
 
+  add('counting','A quarter turn rearranges the same twelve counters from three rows of four to four rows of three.',(c,t)=>{
+    const turn=Math.min(1,Math.max(0,2*wave(t/9)-.5));
+    const angle=turn*Math.PI/2, step=22;
+    for(let row=0;row<3;row++){
+      for(let col=0;col<4;col++){
+        const x=(col-1.5)*step,y=(row-1)*step,colour=[A,G,B][row];
+        const cx=91+x*Math.cos(angle)-y*Math.sin(angle);
+        const cy=82+x*Math.sin(angle)+y*Math.cos(angle);
+        circle(c,cx,cy,7.3,colour,rgba(colour,.45),1.4);
+      }
+    }
+    text(c,172,57,'3 rows of 4',turn===0?G:M,16);
+    text(c,172,80,'4 rows of 3',turn===1?G:M,16);
+    text(c,172,113,'12 counters',ink.letters,20);
+  });
+  add('measurement','Four copies of the small rectangle fit inside the one with doubled side lengths.',(c,t)=>{
+    const highlighted=Math.floor(fract(t/8)*4);
+    const grid=(x,y,cols,rows,large)=>{
+      const step=18;
+      for(let row=0;row<rows;row++){
+        for(let col=0;col<cols;col++){
+          const block=Math.floor(col/3)+2*Math.floor(row/2);
+          const opacity=(!large||block===highlighted) ? .48 : .12;
+          c.fillStyle=rgba(G,opacity);
+          c.fillRect(x+step*col,y+step*row,step,step);
+          c.strokeStyle=rgba(M,.53);c.lineWidth=.65;c.strokeRect(x+step*col,y+step*row,step,step);
+        }
+      }
+      c.strokeStyle=G;c.lineWidth=1.5;c.strokeRect(x,y,cols*step,rows*step);
+      text(c,x+cols*step/2,y-13,String(cols),G,14,'center');
+      text(c,x-11,y+rows*step/2,String(rows),G,14,'center');
+    };
+    grid(47,64,3,2,false);grid(178,46,6,4,true);
+    arrow(c,[120,82],[150,82],M,1.3);
+    text(c,74,139,'6 square units',ink.letters,13,'center');
+    text(c,232,139,'24 square units',ink.letters,13,'center');
+  });
+  add('ratios','As the batch grows, each part of concentrate still pairs with three parts of water.',(c,t)=>{
+    const batches=1+Math.floor(fract(t/9)*3);
+    const amounts=[['Concentrate',batches,G],['Water',3*batches,A]];
+    amounts.forEach(([label,parts,colour],row)=>{
+      const y=42+row*41;
+      text(c,20,y+10,label,ink.letters,14);
+      for(let i=0;i<parts;i++){
+        c.fillStyle=rgba(colour,.35);c.fillRect(108+i*19,y,17,20);
+        c.strokeStyle=colour;c.lineWidth=1;c.strokeRect(108+i*19,y,17,20);
+      }
+      text(c,113+parts*19,y+10,String(parts),colour,15);
+    });
+    const concentrate=batches===1?'1 part':batches+' parts';
+    text(c,165,137,concentrate+' concentrate in '+(4*batches)+' parts total',G,15,'center');
+  });
+  add('equations','The lines meet at (6, 16), where both fares cost 16 for a distance of 6.',(c,t)=>{
+    const distance=Math.round(10*wave(t/12+.28));
+    const first=x=>4+2*x,second=x=>10+x;
+    const point=(x,y)=>[38+15*x,126-4*y];
+    arrow(c,point(0,0),point(10.7,0),M,1);arrow(c,point(0,0),point(0,25),M,1);
+    text(c,36,16,'Fare',M,11,'center');text(c,116,148,'Distance',M,11,'center');
+    for(const y of [10,20]){
+      path(c,[point(0,y),point(10,y)],rgba(M,.23),.7);
+      text(c,30,point(0,y)[1],String(y),M,10,'right');
+    }
+    for(const x of [0,6,10])text(c,point(x,0)[0],136,String(x),M,10,'center');
+    path(c,[point(0,first(0)),point(10,first(10))],A,1.8);
+    path(c,[point(0,second(0)),point(10,second(10))],B,1.8);
+    const a=point(distance,first(distance)),b=point(distance,second(distance));
+    path(c,[point(distance,0),[a[0],Math.min(a[1],b[1])]],rgba(G,.66),1);
+    glow(c,...a,2.8,A);glow(c,...b,2.8,B);
+    if(distance===6)circle(c,...a,6,G,null,1);
+    text(c,213,50,'x = '+distance,G,17);
+    text(c,213,77,'4 + 2x = '+first(distance),A,15);
+    text(c,213,99,'10 + x = '+second(distance),B,15);
+  });
+  add('functions','The marked point on the circle stays level with the point tracing the sine curve.',(c,t)=>{
+    const angle=TAU*fract(t/10+.125),radius=40;
+    const wheel=polar(64,78,radius,angle);
+    const graph=a=>[133+157*a/TAU,78-radius*Math.sin(a)];
+    axes(c,64,78,46,47);circle(c,64,78,radius,rgba(A,.78),null,1.5);
+    path(c,[[64,78],wheel],A,1.7);
+    arrow(c,[128,78],[304,78],M,.9);arrow(c,[133,125],[133,29],M,.9);
+    path(c,sample(graph,0,TAU),rgba(A,.36),1.2);
+    path(c,sample(graph,0,angle),A,2);
+    c.save();c.setLineDash([2,4]);path(c,[wheel,graph(angle)],rgba(G,.7),.9);c.restore();
+    glow(c,...wheel,2.8,G);glow(c,...graph(angle),2.8,G);
+    text(c,64,140,'Unit circle',ink.letters,13,'center');
+    text(c,133,140,'0',M,11,'center');text(c,211.5,140,'½ turn',M,11,'center');text(c,290,140,'1 turn',M,11,'center');
+    text(c,211,19,'Height',ink.letters,13,'center');
+  });
+  add('data-chance','When the strips have equal widths, the gold section shows which route had the higher proportion of delays.',(c,t)=>{
+    const stretch=Math.min(1,Math.max(0,2*wave(t/9)-.5));
+    const routes=[['A',3,10],['B',4,20]];
+    routes.forEach(([name,delayed,total],row)=>{
+      const x=88,y=38+row*66,step=mix(10,200/total,stretch);
+      text(c,22,y+9,'Route '+name,ink.letters,14);
+      for(let i=0;i<total;i++){
+        c.fillStyle=i<delayed?rgba(G,.76):rgba(A,.24);c.fillRect(x+i*step,y,step,18);
+        c.strokeStyle=i<delayed?G:A;c.lineWidth=.7;c.strokeRect(x+i*step,y,step,18);
+      }
+      text(c,x,y+34,delayed+' of '+total+' delayed ('+(100*delayed/total)+'%)',M,13);
+    });
+  });
+
   add('proofs','Each new square needs one more L-shaped border, made of the next odd number of tiles.',(c,t)=>{
     const n=1+Math.floor(fract(t/9+.40)*5), step=21,x0=45,y0=133;
     for(let i=0;i<5;i++)for(let j=0;j<5;j++){
@@ -2218,6 +2642,7 @@ const mathVisions = (() => {
   });
 
   const cycleSeconds={
+    counting:9,measurement:8,ratios:9,equations:12,functions:10,'data-chance':9,
     proofs:9,calculus:8,linear:TAU/.53,number:9,discrete:9,algebra:9,real:8,multi:TAU/.5,
     graphs:7,rings:7,topology:9,complex:TAU/.48,measure:10,several:11,probability:9,
     galois:TAU/.75,algnumber:8,algtop:8,differential:12,functional:8,random:8,
@@ -2258,9 +2683,9 @@ const mathVisions = (() => {
       if(canvas.getAttribute('aria-valuenow')!==percent)canvas.setAttribute('aria-valuenow',percent);
     }
     if(controls && id==='differential'){
-      const group=document.createElement('fieldset'),legend=document.createElement('legend');
-      group.className='mv-construction';legend.textContent='Construction';group.append(legend);
-      const buttons=['Surface','Path','Tangent'].map((title,index)=>{
+      const group=document.createElement('fieldset');
+      group.className='mv-construction';group.setAttribute('aria-label','Diagram layers');
+      const buttons=['Surface','Path','Tangent plane'].map((title,index)=>{
         const button=document.createElement('button');button.type='button';button.textContent=title;
         button.setAttribute('aria-pressed',String(construction===index));
         button.addEventListener('click',()=>{
@@ -2282,7 +2707,7 @@ const mathVisions = (() => {
     function seek(ms){ticks=((ms%duration)+duration)%duration;previous=0;paint();}
     canvas.addEventListener('keydown',e=>{
       let next=ticks;
-      const stepFraction=({proofs:1/5,discrete:1/4,rings:1/7,measure:1/4,fourier:1/8,graphs:1/5})[id]||.035;
+      const stepFraction=({counting:1/4,measurement:1/4,ratios:1/3,functions:1/8,'data-chance':1/4,proofs:1/5,discrete:1/4,rings:1/7,measure:1/4,fourier:1/8,graphs:1/5})[id]||.035;
       const step=duration*(e.shiftKey?Math.max(.15,stepFraction):stepFraction);
       if(e.key==='ArrowRight'||e.key==='ArrowUp')next+=step;
       else if(e.key==='ArrowLeft'||e.key==='ArrowDown')next-=step;
@@ -2338,19 +2763,33 @@ function renderVision(host,id){mathVisions.show(host,id);}
 // The long links run through shared, narrow tracks between courses. Ordering
 // each rank by its neighbours reduces crossings without moving nodes on click.
 const astralViews = new WeakMap();
-const astralStageNames = ['Foundations','Core subjects','Further study','Specialisations','Advanced fields','Frontiers'];
-const astralRoman = ['I','II','III','IV','V','VI'];
+const stageNames = [
+  'Elementary mathematics',
+  'Secondary mathematics',
+  'University foundations',
+  'Further university mathematics',
+  'Advanced topics'
+];
+
+function stageName(rank) {
+  return stageNames[Math.floor(rank / 2)];
+}
+
 const astralSvgNS = 'http://www.w3.org/2000/svg';
 let astralDiagram;
 let astralSerial = 0;
 
 function layoutAstralSubjects(subjects) {
-  const width=1170, step=129, y0=66, pad=23;
+  const width=1170, pad=23;
   const levels=1+Math.max(...subjects.map(s=>s.stage));
   const rows=Array.from({length:levels},()=>[]);
   const nodes=new Map(),edges=new Map();
   const seed=[
-    ['linear','proofs','calculus'],
+    ['counting'],
+    ['measurement','ratios'],
+    ['equations','data-chance'],
+    ['functions'],
+    ['calculus','proofs','linear'],
     ['number','algebra','discrete','real','multi'],
     ['rings','graphs','topology','several','complex','measure','probability'],
     ['commutative','galois','representation','algtop','differential','functional','fourier','random'],
@@ -2383,19 +2822,30 @@ function layoutAstralSubjects(subjects) {
     }
   }
   const segments=[...edges.values()];
+  const subjectsPerRow=rows.map(row=>row.filter(node=>node.s).length);
+  const rowY=[52];
+  for(let i=1;i<levels;i++){
+    // Few subjects need short connections. Give each new heading a clear line
+    // above its subjects, and keep the original pitch for the denser rows.
+    const sparse=subjectsPerRow[i-1]<=2 && subjectsPerRow[i]<=3;
+    const newStage=stageName(i)!==stageName(i-1);
+    rowY.push(rowY[i-1]+(sparse ? (newStage ? 114 : 96) : 129));
+  }
   function spaceRow(row) {
-    // A track needs only a few units of room. Subject slots keep their labels apart.
-    const n=row.filter(p=>p.s).length, tracks=row.length-n;
-    const gap=Math.min(24,Math.max(9,(width-2*pad)/row.length*.105));
-    const regular=Math.min(191,(width-2*pad-gap*(row.length-1)-tracks*7)/n);
+    const rank=row[0].stage,n=subjectsPerRow[rank],tracks=row.length-n;
+    const available=width-2*pad;
+    const gap=rank<4 ? 16 : Math.min(24,Math.max(9,available/row.length*.105));
+    const regular=Math.min(rank<4 ? 157 : 191,(available-gap*(row.length-1)-tracks*7)/n);
+    // Keep the opening rows at their natural width. Spread the later rows
+    // across the map as before, where there are more branches to follow.
     const natural=n*regular+tracks*7+(row.length-1)*gap;
-    const stretch=Math.min(1,(n+1)/7);
-    const actualGap=gap+(row.length>1 ? (width-2*pad-natural)/(row.length-1)*stretch : 0);
-    const used=natural+(actualGap-gap)*(row.length-1);
+    const stretch=rank<=4 || row.length===1 ? 0 : (available-natural)*Math.min(1,(n+1)/7);
+    const actualGap=gap+stretch/Math.max(1,row.length-1);
+    const used=natural+stretch;
     let x=(width-used)/2;
     for(let i=0;i<row.length;i++){
       const v=row[i],w=v.s?regular:7;
-      v.x=x+w/2;v.p=v.x/width;v.y=y0+step*v.stage;v.w=w;
+      v.x=x+w/2;v.p=v.x/width;v.y=rowY[rank];v.w=w;
       x+=w+actualGap;
     }
   }
@@ -2403,11 +2853,13 @@ function layoutAstralSubjects(subjects) {
     let cross=0,bend=0;
     for(const row of rows){
       const list=row.flatMap(v=>v.out);
+      // One crossing is more conspicuous in a row with only two subjects.
+      const crossingWeight=1/subjectsPerRow[row[0].stage];
       list.forEach((a,i)=>{
         bend+=Math.abs(a.src.p-a.dst.p);
         for(let j=0;j<i;j++){
           const b=list[j];
-          if((a.src.p-b.src.p)*(a.dst.p-b.dst.p)<0)cross++;
+          if((a.src.p-b.src.p)*(a.dst.p-b.dst.p)<0)cross+=crossingWeight;
         }
       });
     }
@@ -2437,7 +2889,7 @@ function layoutAstralSubjects(subjects) {
       if(candidate<best){best=candidate;} else {row[i]=a;row[i+1]=b;spaceRow(row);}
     }
   }
-  const height=y0+step*(levels-1)+85;
+  const height=rows[levels-1][0].y+85;
   return {width,height,rows,nodes,segments};
 }
 
@@ -2482,13 +2934,6 @@ function createAstralView(host,layout,initial) {
   Object.assign(plane.style,{width:width+'px',height:height+'px'});
   const lines=svg('svg',{class:'at-lines',width,height,viewBox:'0 0 '+width+' '+height,'aria-hidden':'true',focusable:'false'});
   lines.innerHTML='<defs><radialGradient id="'+key('lens')+'" cx="35%" cy="20%" r="94%"><stop stop-color="#334654"/><stop offset=".42" stop-color="#172833"/><stop offset="1" stop-color="#0b141f"/></radialGradient><radialGradient id="'+key('sun')+'" cx="37%" cy="20%" r="90%"><stop stop-color="#705b36"/><stop offset=".48" stop-color="#392f23"/><stop offset="1" stop-color="#181c20"/></radialGradient></defs>';
-  const art=svg('g',{class:'at-chart-marks'});
-  for(let level=0;level<rows.length;level++){
-    const y=rows[level][0].y-46;
-    art.append(svg('path',{d:'M18 '+(y+11)+'h30 m5 0h3'}));
-    art.append(svg('path',{d:'M'+(width-23)+' '+(y+9)+'v4 m-6 -2 h12'}));
-  }
-  lines.append(art);
   const wiring=svg('g',{class:'at-wiring'});
   lines.append(wiring);
   const registry=new Map(), wires=[];
@@ -2533,9 +2978,8 @@ function createAstralView(host,layout,initial) {
     btn.type='button';btn.dataset.subject=s.id;btn.style.setProperty('--at-color',rgb(s.branch));
     Object.assign(btn.style,{left:p.x+'px',top:(p.y-31)+'px',width:Math.min(p.w+8,177)+'px'});
     const badge=svg('svg',{class:'at-badge',viewBox:'-36 -36 72 72',width:62,height:62,'aria-hidden':'true',focusable:'false'});
-    const ornaments=p.stage>=3?'<path class="at-crown" d="M-3.1 -26.6 0 -29.8 3.1 -26.6 0 -24.2ZM-3 26.4 0 29.5 3 26.4 0 24.2Z"/>':'';
     badge.innerHTML='<g class="at-aureole"><circle r="28.4"/><path d="M-32 0h3m58 0h3M0-32v3m0 58v3"/></g>'+
-      '<path class="at-axis" d="M-29 0h8M21 0h8M0-29v8M0 21v8"/>'+ornaments+
+      '<path class="at-axis" d="M-29 0h8M21 0h8M0-29v8M0 21v8"/>'+
       '<path class="at-casing" d="M-8.8 -21.2H8.8L21.2 -8.8V8.8L8.8 21.2H-8.8L-21.2 8.8V-8.8Z" fill="url(#'+key('lens')+')"/>'+
       '<path class="at-casing-gold" d="M-8.8 -21.2H8.8L21.2 -8.8V8.8L8.8 21.2H-8.8L-21.2 8.8V-8.8Z" fill="url(#'+key('sun')+')"/>'+
       '<g class="at-facets"><path d="M-8.8 -20.4H8.8L19.6 -9.5 8 -14.8H-7.5L-17.5 -7.2Z"/><path d="M-20 1.8-14.9 7.7-7.5 16.2.6 20.6H-8.4L-20 9Z"/></g>'+
@@ -2549,10 +2993,12 @@ function createAstralView(host,layout,initial) {
     registry.set(s.id,btn);plane.append(btn);
   }
   rows.forEach((row,idx)=>{
-    const sign=html('div','at-rank');sign.style.top=(row[0].y-53)+'px';
-    const numeral=html('span','at-rank-mark'),name=html('span','at-rank-title');
-    numeral.textContent=astralRoman[idx]||String(idx+1);name.textContent=astralStageNames[idx]||'Advanced fields';
-    sign.append(numeral,name);plane.append(sign);marks.push(sign);
+    if(idx===0 || stageName(idx)!==stageName(idx-1)){
+      const sign=html('div','at-rank at-rank-title');
+      sign.setAttribute('role','heading');sign.setAttribute('aria-level','3');
+      sign.textContent=stageName(idx);sign.style.top=(row[0].y-46)+'px';
+      plane.append(sign);marks.push(sign);
+    }
     row.filter(p=>p.s).forEach(makeButton);
   });
   space.append(plane);scroll.append(space);host.replaceChildren(scroll);
@@ -2565,11 +3011,22 @@ function createAstralView(host,layout,initial) {
     const w=label.offsetWidth,h=label.offsetHeight;
     mask.append(svg('rect',{x:p.x-w/2-3,y:p.y-31+label.offsetTop-1.6,width:w+6,height:h+3.2,rx:4,fill:'black'}));
   }
-  for(const mark of marks){
-    mask.append(svg('rect',{x:13,y:mark.offsetTop-2,width:mark.offsetWidth+10,height:mark.offsetHeight+5,rx:3,fill:'black'}));
-  }
+  const headingMasks=marks.map(mark=>{
+    const rect=svg('rect',{x:13,y:mark.offsetTop-2,width:mark.offsetWidth+10,height:mark.offsetHeight+5,rx:3,fill:'black'});
+    mask.append(rect);
+    return rect;
+  });
   lines.querySelector('defs').append(mask);wiring.setAttribute('mask','url(#'+key('labels')+')');
   const v={scroll,space,plane,layout,options:initial,scale:1,baseline:1,userZoom:false,size:0,wasSelected:null};
+  // Keep the stage visible while the reader pans to another branch.
+  function positionHeadings(){
+    const x=18+scroll.scrollLeft/v.scale;
+    marks.forEach((mark,i)=>{
+      mark.style.left=x+'px';
+      headingMasks[i].setAttribute('x',x-5);
+    });
+  }
+  scroll.addEventListener('scroll',positionHeadings,{passive:true});
   const resizePlane=scale=>{
     v.scale=scale;
     space.style.width=Math.max(scroll.clientWidth,Math.ceil(width*scale))+'px';
@@ -2587,6 +3044,7 @@ function createAstralView(host,layout,initial) {
     v.userZoom=true;resizePlane(next);
     scroll.scrollLeft=logicalX*next+(parseFloat(plane.style.left)||0)-origin.x;
     scroll.scrollTop=logicalY*next-origin.y;
+    positionHeadings();
   };
   function onResize() {
     const cw=scroll.clientWidth,ch=scroll.clientHeight;
@@ -2594,9 +3052,14 @@ function createAstralView(host,layout,initial) {
     const old=v.scale;
     v.baseline=Math.max(.82,Math.min(cw/width,1.42));
     if(!v.userZoom)resizePlane(v.baseline);else resizePlane(v.scale);
-    if(!v.size && width*v.scale>cw && cw<700){
-      scroll.scrollLeft=0;
+    if(!v.size && width*v.scale>cw){
+      const roots=rows[0].filter(p=>p.s);
+      const left=Math.min(...roots.map(p=>p.x-p.w/2)),right=Math.max(...roots.map(p=>p.x+p.w/2));
+      const first=nodes.get(initial.selected);
+      const center=(right-left)*v.scale<=cw ? (left+right)/2 : first.x;
+      scroll.scrollLeft=center*v.scale-cw/2;
     } else if(v.size&&old!==v.scale){scroll.scrollLeft*=v.scale/old;scroll.scrollTop*=v.scale/old;}
+    positionHeadings();
     v.size=cw;
   }
   const observer=new ResizeObserver(onResize);observer.observe(scroll);onResize();
@@ -2649,100 +3112,105 @@ function createAstralView(host,layout,initial) {
 }
 </script>
 <script>
-const folioReader = (() => {
-  const root = document.documentElement;
+const subjectReader = (() => {
   const get = id => document.getElementById(id);
-  const say = message => { get('announcement').textContent = message; };
-  const store = (key,value) => {
-    try { localStorage.setItem(key,value);return true; }
-    catch { return false; }
-  };
-  const read = key => {
-    try { return localStorage.getItem(key); }
-    catch { return null; }
-  };
-
-  const key='math-atlas-codex-folios-v1',bookmarks=new Set();
-  const folios=new Map(SUBJECTS.map((s,i)=>[s.id,{subject:s,number:i+1}]));
-  try{
-    const list=JSON.parse(read(key)||'[]');
-    if(Array.isArray(list))list.filter(id=>folios.has(id)).forEach(id=>bookmarks.add(id));
-  }catch{}
-  let selected=null,turnTimer=null;
-  const roman = value => {
-    let n=value,label='';
-    for(const [amount,mark] of [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]){
-      while(n>=amount){label+=mark;n-=amount;}
+  const positions = new Map(SUBJECTS.map((subject, index) => [subject.id, index]));
+  // Keep the original key so existing readers retain their bookmarks.
+  const storageKey = 'math-atlas-codex-folios-v1';
+  const bookmarks = new Set();
+  let selected = null, turnTimer = null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(saved)) {
+      saved.filter(id => positions.has(id)).forEach(id => bookmarks.add(id));
     }
-    return label;
-  };
-  function showMark(){
-    if(!selected)return;
-    const mark=get('bookmark-toggle'),saved=bookmarks.has(selected.id);
-    mark.setAttribute('aria-pressed',String(saved));
-    mark.setAttribute('aria-label',(saved?'Remove bookmark from ':'Bookmark ')+selected.title);
-    mark.title=saved?'Remove this bookmark':'Bookmark this folio';
-    const count=get('bookmark-count');
-    if(count)count.textContent=bookmarks.size;
-    document.querySelectorAll('#tree-host [data-subject]').forEach(node=>{
-      node.classList.toggle('at-bookmarked',bookmarks.has(node.dataset.subject));
+  } catch {}
+
+  function showBookmark() {
+    const button = get('bookmark-toggle');
+    const saved = bookmarks.has(selected.id);
+    button.setAttribute('aria-pressed', String(saved));
+    button.setAttribute('aria-label', 'Bookmark ' + selected.title);
+    button.title = saved ? 'Remove bookmark' : 'Bookmark this subject';
+    document.querySelectorAll('#tree-host [data-subject]').forEach(node => {
+      node.classList.toggle('at-bookmarked', bookmarks.has(node.dataset.subject));
     });
   }
-  function fillIndex(){
-    const list=get('bookmarked-folios');
+
+  function showBookmarks() {
+    const list = get('bookmarked-subjects');
     list.replaceChildren();
-    if(!bookmarks.size){
-      const explanation=document.createElement('p');
-      explanation.textContent='Select the ribbon on a subject’s page to keep your place here.';
-      list.append(explanation);
-      return;
+    if (!bookmarks.size) {
+      const empty = document.createElement('p');
+      empty.textContent = 'Use the bookmark button on a subject to save it here.';
+      list.append(empty);
     }
-    for(const [id,{subject,number}] of folios){
-      if(!bookmarks.has(id))continue;
-      const button=document.createElement('button');
-      button.type='button';button.className='drow';button.dataset.open=id;
-      const plate=document.createElementNS('http://www.w3.org/2000/svg','svg');
-      plate.setAttribute('class','mini-glyph');plate.setAttribute('viewBox','0 0 32 32');
-      plate.setAttribute('aria-hidden','true');plate.style.color=BRANCH_COLORS[subject.branch];
-      plate.innerHTML=subjectGlyph(id);
-      const text=document.createElement('span'),title=document.createElement('strong'),folio=document.createElement('small');
-      title.textContent=subject.title;folio.textContent='Folio '+roman(number);
-      text.append(title,folio);button.append(plate,text);
+    for (const subject of SUBJECTS) {
+      if (!bookmarks.has(subject.id)) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'drow';
+      button.dataset.open = subject.id;
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('class', 'mini-glyph');
+      icon.setAttribute('viewBox', '0 0 32 32');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.style.color = BRANCH_COLORS[subject.branch];
+      icon.innerHTML = subjectGlyph(subject.id);
+      const title = document.createElement('strong');
+      title.textContent = subject.title;
+      button.append(icon, title);
       list.append(button);
     }
+    get('bookmarks-dialog').showModal();
   }
-  get('bookmark-toggle').addEventListener('click',()=>{
-    if(!selected)return;
-    const add=!bookmarks.has(selected.id);
-    if(add)bookmarks.add(selected.id);else bookmarks.delete(selected.id);
-    const persisted=store(key,JSON.stringify([...bookmarks]));
-    get('bookmark-storage-message').hidden=persisted;
-    showMark();
-    say(selected.title+(add?' bookmarked.':' removed from bookmarks.')+(persisted?'':' Saved for this session.'));
-  });
-  get('bookmarks-open').addEventListener('click',()=>{
-    fillIndex();get('bookmarks-dialog').showModal();
-  });
-  function inspect(subject,changed){
-    const previous=selected;
-    selected=subject;
-    const number=folios.get(subject.id).number;
-    get('folio-number').textContent='Folio '+roman(number);
-    for(const [button,target] of [[get('folio-prev'),SUBJECTS[number-2]],[get('folio-next'),SUBJECTS[number]]]){
-      button.disabled=!target;
-      if(target){
-        button.dataset.inspect=target.id;
-        button.title=button.getAttribute('aria-label')+' · '+target.title;
-      }else delete button.dataset.inspect;
+
+  get('bookmarks-open').addEventListener('click', showBookmarks);
+  get('bookmark-toggle').addEventListener('click', () => {
+    if (!selected) return;
+    const add = !bookmarks.has(selected.id);
+    if (add) bookmarks.add(selected.id);
+    else bookmarks.delete(selected.id);
+    const storageMessage = get('bookmark-storage-message');
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...bookmarks]));
+      storageMessage.hidden = true;
+    } catch {
+      storageMessage.hidden = false;
     }
-    showMark();
-    if(!previous||!changed||root.classList.contains('motion-off'))return;
-    const page=get('subject-scroll');
-    clearTimeout(turnTimer);page.classList.remove('page-turning');
+    showBookmark();
+    get('announcement').textContent = selected.title + (add ? ' bookmarked.' : ' removed from bookmarks.')
+      + (storageMessage.hidden ? '' : ' Saved for this session only.');
+  });
+
+  function setNeighbour(button, target, label) {
+    button.hidden = !target;
+    if (!target) {
+      delete button.dataset.inspect;
+      return;
+    }
+    button.dataset.inspect = target.id;
+    button.querySelector('span').textContent = target.title;
+    button.setAttribute('aria-label', label + ', ' + target.title);
+    button.title = label;
+  }
+
+  function inspect(subject, changed) {
+    const previous = selected;
+    selected = subject;
+    const index = positions.get(subject.id);
+    setNeighbour(get('subject-prev'), SUBJECTS[index - 1], 'Previous subject');
+    setNeighbour(get('subject-next'), SUBJECTS[index + 1], 'Next subject');
+    showBookmark();
+    if (!previous || !changed || document.documentElement.classList.contains('motion-off')) return;
+    const page = get('subject-scroll');
+    clearTimeout(turnTimer);
+    page.classList.remove('page-turning');
     void page.offsetWidth;
     page.classList.add('page-turning');
-    turnTimer=setTimeout(()=>page.classList.remove('page-turning'),600);
+    turnTimer = setTimeout(() => page.classList.remove('page-turning'), 600);
   }
+
   return {inspect};
 })();
 </script>
@@ -2753,16 +3221,20 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
   const get=id=>document.getElementById(id);
   const byId=new Map(SUBJECTS.map(s=>[s.id,s]));
   const branches={foundations:'Foundations',algebra:'Algebra & number theory',analysis:'Analysis',geometry:'Geometry & topology',discrete:'Discrete mathematics',probability:'Probability'};
-  const stages=new Set(SUBJECTS.map(s=>s.stage)).size;
-  const starts={proofs:'Build convincing arguments from definitions.',calculus:'Understand change and accumulation.',linear:'See equations as transformations of space.'};
+  const starts={
+    counting:'Compare groups, count objects and build up the four operations.',
+    proofs:'Use examples, definitions and counterexamples to build an argument.',
+    calculus:'Connect the slope of a graph with rates of change and accumulation.',
+    linear:'Use coordinates to see what the solutions of simultaneous equations mean.'
+  };
   const escape=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const normal=value=>value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[-–'’]/g,' ');
+  const normal=value=>value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[-–'’,]/g,' ').replace(/\s+/g,' ').trim();
   const ico=id=>'<svg class="ico" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
   const glyph=subject=>'<svg class="mini-glyph" style="color:'+BRANCH_COLORS[subject.branch]+'" aria-hidden="true" viewBox="0 0 32 32">'+subjectGlyph(subject.id)+'</svg>';
   const mobile=matchMedia('(max-width:850px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const progressKey='math-atlas-mastered-v2',motionKey='math-atlas-motion-paused';
   const learned=new Set(),back=[];
-  let selected='differential',inspected=null,wideOpen=true,stored=true,paused=false;
+  let selected=SUBJECTS[0].id,inspected=null,wideOpen=true,stored=true,paused=false;
   try{
     const old=JSON.parse(localStorage.getItem(progressKey)||'[]');
     if(Array.isArray(old))old.filter(id=>byId.has(id)).forEach(id=>learned.add(id));
@@ -2786,7 +3258,7 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
     animation.id='atlas-enter';
   }
   function buttonRow(s,description){
-    return '<button class="drow" type="button" data-open="'+s.id+'">'+glyph(s)+'<span><strong>'+escape(s.title)+'</strong><small>'+escape(description||branches[s.branch]+' · Stage '+(s.stage+1))+'</small></span>'+ico('arrow')+'</button>';
+    return '<button class="drow" type="button" data-open="'+s.id+'">'+glyph(s)+'<span><strong>'+escape(s.title)+'</strong><small>'+escape(description||stageName(s.stage))+'</small></span>'+ico('arrow')+'</button>';
   }
   function topicButton(id){
     return '<button class="topic-link" data-inspect="'+id+'">'+escape(byId.get(id).title)+' '+ico('arrow')+'</button>';
@@ -2840,15 +3312,21 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
   function drawPanel(change){
     const s=byId.get(selected),panel=get('subject-panel');
     panel.style.setProperty('--accent',BRANCH_COLORS[s.branch]);
-    get('subject-branch').textContent=branches[s.branch];
-    get('subject-stage').textContent='Stage '+(s.stage+1);
+    get('subject-stage').textContent=stageName(s.stage);
     get('subject-title').textContent=s.title;
     get('mobile-selected').textContent=s.title;
     get('essence').textContent=s.essence;
     get('subject-summary').textContent=s.summary;
     get('example-use').textContent=s.use;
+    get('check-prompt').textContent=s.check||'';
+    get('subject-check').hidden=!s.check;
     get('previous').hidden=!back.length;
     if(inspected!==s.id){
+      const topics=get('subject-topics');
+      topics.innerHTML=(s.topics||[]).map(topic=>
+        '<details class="details-section"><summary>'+escape(topic.title)+'</summary><p>'+escape(topic.text)+'</p></details>'
+      ).join('');
+      topics.hidden=!s.topics?.length;
       renderVision(get('vision'),s.id);
       inspected=s.id;
     }
@@ -2858,7 +3336,7 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
       const badge=learned.has(p.id)?'<span class="req-learned" aria-hidden="true">'+ico('check')+'</span>':'';
       return '<button type="button" class="req-link" data-inspect="'+p.id+'" style="--req-color:'+BRANCH_COLORS[parent.branch]+'" aria-label="'+escape(parent.title+(badge?', learned':''))+'" aria-describedby="why-'+p.id+'">'+
         '<span class="req-sigil">'+glyph(parent)+badge+'</span><span class="req-copy"><strong>'+escape(parent.title)+'</strong><span id="why-'+p.id+'">'+escape(p.why)+'</span></span>'+ico('arrow')+'</button>';
-    }).join(''):'<p class="entry-note">You can start here. This subject has no prerequisites on the tree.</p>';
+    }).join(''):'<p class="entry-note">You can start here.</p>';
     if(change||!get('deeper').children.length){
       get('more-notes').open=false;
       let inner='<h4>Learning goal</h4><p>'+escape(s.goal)+'</p><h4>Readiness check</h4><p>'+escape(s.ready)+'</p>';
@@ -2867,28 +3345,30 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
       if(next.length)inner+='<h4>Where this leads</h4><div class="topic-links">'+next.map(k=>topicButton(k.id)).join('')+'</div>';
       get('deeper').innerHTML=inner;
     }
-    const pending=s.prereqs.filter(p=>!learned.has(p.id)).length;
-    get('state-text').textContent=fixed?'Recorded in my progress':pending===0?'Ready to study':pending+' prerequisite'+(pending===1?'':'s')+' to cover';
+    const learnedPrereqs=s.prereqs.filter(p=>learned.has(p.id)).length;
+    get('state-text').textContent=s.prereqs.length ? learnedPrereqs+' of '+s.prereqs.length+' marked learned' : '';
     const mark=get('learn-toggle');
     mark.setAttribute('aria-pressed',String(fixed));mark.setAttribute('aria-label',(fixed?'Unmark ':'Mark ')+s.title+' as learned');
     mark.innerHTML=ico(fixed?'check':'plus')+(fixed?'Learned':'Mark as learned');
     if(change)get('subject-scroll').scrollTop=0;
-    folioReader.inspect(s,change);
+    subjectReader.inspect(s,change);
   }
   function drawProgress(){
     get('nav-count').textContent=learned.size;
-    get('progress-summary').textContent='You’ve marked '+learned.size+' of '+SUBJECTS.length+' subjects as learned. Select a subject to inspect it or update its status.';
+    get('progress-summary').textContent=learned.size+' of '+SUBJECTS.length+' subjects marked as learned.';
     get('progress-bar').max=SUBJECTS.length;get('progress-bar').value=learned.size;
     const learnedRows=SUBJECTS.filter(s=>learned.has(s.id));
     const ready=SUBJECTS.filter(s=>!learned.has(s.id)&&s.prereqs.every(p=>learned.has(p.id)));
     get('progress-list').innerHTML=(learnedRows.length?'<h3>Learned</h3>'+learnedRows.map(s=>buttonRow(s)).join(''):'')+(ready.length?'<h3>Ready to study</h3>'+ready.map(s=>buttonRow(s)).join(''):'');
-    get('storage-info').textContent=stored?'Progress is saved in this browser when local storage is available.':'This browser is keeping progress for this session only.';
+    get('storage-info').textContent=stored?'Saved in this browser.':'Saved for this session only.';
   }
   function search(){
     const query=normal(get('search-input').value.trim());
     const words=query.split(/\s+/).filter(Boolean);
     const matches=SUBJECTS.map(s=>{
-      const name=normal(s.title+' '+(s.short||'')),index=normal([s.search,s.essence,s.summary,s.use,branches[s.branch]].filter(Boolean).join(' '));
+      const name=normal(s.title+' '+(s.short||''));
+      const topics=(s.topics||[]).map(topic=>topic.title+' '+topic.text).join(' ');
+      const index=normal([s.search,s.essence,s.summary,s.use,topics,branches[s.branch],stageName(s.stage)].filter(Boolean).join(' '));
       if(!words.every(w=>name.includes(w)||index.includes(w)))return null;
       return {s,rank:name.startsWith(query)?0:name.includes(query)?1:words.every(w=>name.includes(w))?2:3};
     }).filter(Boolean).sort((a,b)=>a.rank-b.rank||a.s.stage-b.s.stage||a.s.title.localeCompare(b.s.title));
@@ -2950,8 +3430,9 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
   }));
   mobile.addEventListener('change',()=>{placePanel();drawTree();});
   reduced.addEventListener('change',applyMotion);
-  get('tree-metadata').textContent=SUBJECTS.length+' subjects · '+stages+' stages';
+  get('tree-metadata').textContent=SUBJECTS.length+' subjects';
   get('start-list').innerHTML=SUBJECTS.filter(s=>!s.prereqs.length).map(s=>buttonRow(s,starts[s.id])).join('');
+  get('university-list').innerHTML=['proofs','linear','calculus'].map(id=>buttonRow(byId.get(id),starts[id])).join('');
   applyMotion();placePanel();drawTree();drawPanel(true);drawProgress();
 })();
 </script>

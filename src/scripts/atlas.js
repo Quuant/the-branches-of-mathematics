@@ -4,16 +4,20 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
   const get=id=>document.getElementById(id);
   const byId=new Map(SUBJECTS.map(s=>[s.id,s]));
   const branches={foundations:'Foundations',algebra:'Algebra & number theory',analysis:'Analysis',geometry:'Geometry & topology',discrete:'Discrete mathematics',probability:'Probability'};
-  const stages=new Set(SUBJECTS.map(s=>s.stage)).size;
-  const starts={proofs:'Build convincing arguments from definitions.',calculus:'Understand change and accumulation.',linear:'See equations as transformations of space.'};
+  const starts={
+    counting:'Compare groups, count objects and build up the four operations.',
+    proofs:'Use examples, definitions and counterexamples to build an argument.',
+    calculus:'Connect the slope of a graph with rates of change and accumulation.',
+    linear:'Use coordinates to see what the solutions of simultaneous equations mean.'
+  };
   const escape=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const normal=value=>value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[-–'’]/g,' ');
+  const normal=value=>value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[-–'’,]/g,' ').replace(/\s+/g,' ').trim();
   const ico=id=>'<svg class="ico" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
   const glyph=subject=>'<svg class="mini-glyph" style="color:'+BRANCH_COLORS[subject.branch]+'" aria-hidden="true" viewBox="0 0 32 32">'+subjectGlyph(subject.id)+'</svg>';
   const mobile=matchMedia('(max-width:850px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const progressKey='math-atlas-mastered-v2',motionKey='math-atlas-motion-paused';
   const learned=new Set(),back=[];
-  let selected='differential',inspected=null,wideOpen=true,stored=true,paused=false;
+  let selected=SUBJECTS[0].id,inspected=null,wideOpen=true,stored=true,paused=false;
   try{
     const old=JSON.parse(localStorage.getItem(progressKey)||'[]');
     if(Array.isArray(old))old.filter(id=>byId.has(id)).forEach(id=>learned.add(id));
@@ -37,7 +41,7 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
     animation.id='atlas-enter';
   }
   function buttonRow(s,description){
-    return '<button class="drow" type="button" data-open="'+s.id+'">'+glyph(s)+'<span><strong>'+escape(s.title)+'</strong><small>'+escape(description||branches[s.branch]+' · Stage '+(s.stage+1))+'</small></span>'+ico('arrow')+'</button>';
+    return '<button class="drow" type="button" data-open="'+s.id+'">'+glyph(s)+'<span><strong>'+escape(s.title)+'</strong><small>'+escape(description||stageName(s.stage))+'</small></span>'+ico('arrow')+'</button>';
   }
   function topicButton(id){
     return '<button class="topic-link" data-inspect="'+id+'">'+escape(byId.get(id).title)+' '+ico('arrow')+'</button>';
@@ -91,15 +95,21 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
   function drawPanel(change){
     const s=byId.get(selected),panel=get('subject-panel');
     panel.style.setProperty('--accent',BRANCH_COLORS[s.branch]);
-    get('subject-branch').textContent=branches[s.branch];
-    get('subject-stage').textContent='Stage '+(s.stage+1);
+    get('subject-stage').textContent=stageName(s.stage);
     get('subject-title').textContent=s.title;
     get('mobile-selected').textContent=s.title;
     get('essence').textContent=s.essence;
     get('subject-summary').textContent=s.summary;
     get('example-use').textContent=s.use;
+    get('check-prompt').textContent=s.check||'';
+    get('subject-check').hidden=!s.check;
     get('previous').hidden=!back.length;
     if(inspected!==s.id){
+      const topics=get('subject-topics');
+      topics.innerHTML=(s.topics||[]).map(topic=>
+        '<details class="details-section"><summary>'+escape(topic.title)+'</summary><p>'+escape(topic.text)+'</p></details>'
+      ).join('');
+      topics.hidden=!s.topics?.length;
       renderVision(get('vision'),s.id);
       inspected=s.id;
     }
@@ -109,7 +119,7 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
       const badge=learned.has(p.id)?'<span class="req-learned" aria-hidden="true">'+ico('check')+'</span>':'';
       return '<button type="button" class="req-link" data-inspect="'+p.id+'" style="--req-color:'+BRANCH_COLORS[parent.branch]+'" aria-label="'+escape(parent.title+(badge?', learned':''))+'" aria-describedby="why-'+p.id+'">'+
         '<span class="req-sigil">'+glyph(parent)+badge+'</span><span class="req-copy"><strong>'+escape(parent.title)+'</strong><span id="why-'+p.id+'">'+escape(p.why)+'</span></span>'+ico('arrow')+'</button>';
-    }).join(''):'<p class="entry-note">You can start here. This subject has no prerequisites on the tree.</p>';
+    }).join(''):'<p class="entry-note">You can start here.</p>';
     if(change||!get('deeper').children.length){
       get('more-notes').open=false;
       let inner='<h4>Learning goal</h4><p>'+escape(s.goal)+'</p><h4>Readiness check</h4><p>'+escape(s.ready)+'</p>';
@@ -118,28 +128,30 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
       if(next.length)inner+='<h4>Where this leads</h4><div class="topic-links">'+next.map(k=>topicButton(k.id)).join('')+'</div>';
       get('deeper').innerHTML=inner;
     }
-    const pending=s.prereqs.filter(p=>!learned.has(p.id)).length;
-    get('state-text').textContent=fixed?'Recorded in my progress':pending===0?'Ready to study':pending+' prerequisite'+(pending===1?'':'s')+' to cover';
+    const learnedPrereqs=s.prereqs.filter(p=>learned.has(p.id)).length;
+    get('state-text').textContent=s.prereqs.length ? learnedPrereqs+' of '+s.prereqs.length+' marked learned' : '';
     const mark=get('learn-toggle');
     mark.setAttribute('aria-pressed',String(fixed));mark.setAttribute('aria-label',(fixed?'Unmark ':'Mark ')+s.title+' as learned');
     mark.innerHTML=ico(fixed?'check':'plus')+(fixed?'Learned':'Mark as learned');
     if(change)get('subject-scroll').scrollTop=0;
-    folioReader.inspect(s,change);
+    subjectReader.inspect(s,change);
   }
   function drawProgress(){
     get('nav-count').textContent=learned.size;
-    get('progress-summary').textContent='You’ve marked '+learned.size+' of '+SUBJECTS.length+' subjects as learned. Select a subject to inspect it or update its status.';
+    get('progress-summary').textContent=learned.size+' of '+SUBJECTS.length+' subjects marked as learned.';
     get('progress-bar').max=SUBJECTS.length;get('progress-bar').value=learned.size;
     const learnedRows=SUBJECTS.filter(s=>learned.has(s.id));
     const ready=SUBJECTS.filter(s=>!learned.has(s.id)&&s.prereqs.every(p=>learned.has(p.id)));
     get('progress-list').innerHTML=(learnedRows.length?'<h3>Learned</h3>'+learnedRows.map(s=>buttonRow(s)).join(''):'')+(ready.length?'<h3>Ready to study</h3>'+ready.map(s=>buttonRow(s)).join(''):'');
-    get('storage-info').textContent=stored?'Progress is saved in this browser when local storage is available.':'This browser is keeping progress for this session only.';
+    get('storage-info').textContent=stored?'Saved in this browser.':'Saved for this session only.';
   }
   function search(){
     const query=normal(get('search-input').value.trim());
     const words=query.split(/\s+/).filter(Boolean);
     const matches=SUBJECTS.map(s=>{
-      const name=normal(s.title+' '+(s.short||'')),index=normal([s.search,s.essence,s.summary,s.use,branches[s.branch]].filter(Boolean).join(' '));
+      const name=normal(s.title+' '+(s.short||''));
+      const topics=(s.topics||[]).map(topic=>topic.title+' '+topic.text).join(' ');
+      const index=normal([s.search,s.essence,s.summary,s.use,topics,branches[s.branch],stageName(s.stage)].filter(Boolean).join(' '));
       if(!words.every(w=>name.includes(w)||index.includes(w)))return null;
       return {s,rank:name.startsWith(query)?0:name.includes(query)?1:words.every(w=>name.includes(w))?2:3};
     }).filter(Boolean).sort((a,b)=>a.rank-b.rank||a.s.stage-b.s.stage||a.s.title.localeCompare(b.s.title));
@@ -201,7 +213,8 @@ const BRANCH_COLORS = {foundations:'#d2b579',algebra:'#ddab98',analysis:'#acbbc9
   }));
   mobile.addEventListener('change',()=>{placePanel();drawTree();});
   reduced.addEventListener('change',applyMotion);
-  get('tree-metadata').textContent=SUBJECTS.length+' subjects · '+stages+' stages';
+  get('tree-metadata').textContent=SUBJECTS.length+' subjects';
   get('start-list').innerHTML=SUBJECTS.filter(s=>!s.prereqs.length).map(s=>buttonRow(s,starts[s.id])).join('');
+  get('university-list').innerHTML=['proofs','linear','calculus'].map(id=>buttonRow(byId.get(id),starts[id])).join('');
   applyMotion();placePanel();drawTree();drawPanel(true);drawProgress();
 })();

@@ -9,6 +9,15 @@ const mathAtlasGlyphs = (() => {
   const dots = (...points) => points.map(([x,y,r]) => dot(x,y,r)).join('');
 
   return {
+    counting: dots([6,8],[13,8],[20,8],[27,8],[6,16],[13,16],[20,16],[27,16],[6,24],[13,24],[20,24],[27,24]),
+    measurement: wash('M5 6h22v13H5Z') + path('M5 23v4h22v-4') + fine('M10.5 24v3m5.5-5v5m5.5-3v3'),
+    // The same whole divided into halves and quarters.
+    ratios: path('M4 6h24v7H4ZM4 19h24v7H4Z') + fine('M16 6v7m-6 6v7m6-7v7m6-7v7') +
+      path('M4 6h12v7H4ZM4 19h12v7H4Z', 'fill="currentColor" fill-opacity=".4"'),
+    equations: path('M6 9h20M16 6v21m-5 0h10') + fine('M7 9 3 19h8L7 9Zm18 0-4 10h8L25 9Z') +
+      wash('M3 19h8a4.2 4.2 0 0 1-8 0Zm18 0h8a4.2 4.2 0 0 1-8 0Z') + dot(16,9,1.8),
+    functions: fine('M3 16h26M5 27V5') + path('M5 16c3-12 8.5-12 11 0s8.5 12 11 0'),
+    'data-chance': fine('M3 26h26') + wash('M5 25V15h4v10Zm9 0V6h4v19Zm9 0V11h4v14Z'),
     // Two inference rules, with the last claim closed by a QED square.
     proofs: path('M4 13h12m-9 4h6m2-4h11m-9 4h7M8 21h16m-11 4h6') +
       path('M6 9l2-4 2 4m1-3 2 2 2-2m4 3 2-4 2 4M23 23h4v4h-4z'),

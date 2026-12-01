@@ -3,7 +3,6 @@
 .math-vision canvas:focus-visible{outline:2px solid var(--plate-rule);outline-offset:-3px}
 .math-vision.mv-scrubbing canvas{cursor:grabbing}
 .math-vision .mv-hint{display:inline-flex;align-items:center;gap:4px;margin-left:.55em;white-space:nowrap;color:var(--plate-hint);font:600 10px/1.35 "Inter","Segoe UI",sans-serif}
-.math-vision .mv-hint:before{content:"↔";font-size:13px}
 .math-vision figcaption{position:relative;margin:0;padding:9px 10px 10px 22px;border-top:1px solid var(--plate-edge);color:var(--plate-ink);background:var(--plate-cap);letter-spacing:0;font:400 12px/1.45 "Inter","Segoe UI",sans-serif}
 .math-vision figcaption:before{content:"";position:absolute;left:10px;top:15px;width:4px;height:4px;background:var(--plate-rule);transform:rotate(45deg)}
 [data-edition=codex]{--plate-bg:#30251f;--plate-cap:#2e241d;--plate-edge:#715b40;--plate-rule:#d9b677;--plate-hint:#dec397;--plate-ink:#efddb9}
@@ -11,7 +10,6 @@
 #edition-feature{margin:-6px 0 14px}
 #edition-feature:empty,#edition-feature[hidden]{display:none}
 .mv-construction{margin:0;padding:3px 0 0;border:0;display:flex;align-items:center;gap:5px;color:#e3cda9}
-.mv-construction legend{float:left;display:block;margin:0 6px 0 0;padding:0;align-self:center;font:italic 13px/1.35 "Baskervville",Georgia,serif}
 .mv-construction button{background:#35291f;color:#e8d9ba;text-align:center;border:1px solid #826b49;border-radius:1px;font:550 11px/1.4 "Inter","Segoe UI",sans-serif;padding:4px 7px;cursor:pointer}
 .mv-construction button:hover{border-color:#dbb978;background:#493626}
 .mv-construction button[aria-pressed=true]{color:#fff0d2;background:#664a2a;border-color:#d6b171;box-shadow:inset 0 -2px #c5a065}

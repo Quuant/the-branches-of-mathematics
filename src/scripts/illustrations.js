@@ -159,6 +159,108 @@ const mathVisions = (() => {
   ];
   add('differential',stagesOfFigure[2],surface);
 
+  add('counting','A quarter turn rearranges the same twelve counters from three rows of four to four rows of three.',(c,t)=>{
+    const turn=Math.min(1,Math.max(0,2*wave(t/9)-.5));
+    const angle=turn*Math.PI/2, step=22;
+    for(let row=0;row<3;row++){
+      for(let col=0;col<4;col++){
+        const x=(col-1.5)*step,y=(row-1)*step,colour=[A,G,B][row];
+        const cx=91+x*Math.cos(angle)-y*Math.sin(angle);
+        const cy=82+x*Math.sin(angle)+y*Math.cos(angle);
+        circle(c,cx,cy,7.3,colour,rgba(colour,.45),1.4);
+      }
+    }
+    text(c,172,57,'3 rows of 4',turn===0?G:M,16);
+    text(c,172,80,'4 rows of 3',turn===1?G:M,16);
+    text(c,172,113,'12 counters',ink.letters,20);
+  });
+  add('measurement','Four copies of the small rectangle fit inside the one with doubled side lengths.',(c,t)=>{
+    const highlighted=Math.floor(fract(t/8)*4);
+    const grid=(x,y,cols,rows,large)=>{
+      const step=18;
+      for(let row=0;row<rows;row++){
+        for(let col=0;col<cols;col++){
+          const block=Math.floor(col/3)+2*Math.floor(row/2);
+          const opacity=(!large||block===highlighted) ? .48 : .12;
+          c.fillStyle=rgba(G,opacity);
+          c.fillRect(x+step*col,y+step*row,step,step);
+          c.strokeStyle=rgba(M,.53);c.lineWidth=.65;c.strokeRect(x+step*col,y+step*row,step,step);
+        }
+      }
+      c.strokeStyle=G;c.lineWidth=1.5;c.strokeRect(x,y,cols*step,rows*step);
+      text(c,x+cols*step/2,y-13,String(cols),G,14,'center');
+      text(c,x-11,y+rows*step/2,String(rows),G,14,'center');
+    };
+    grid(47,64,3,2,false);grid(178,46,6,4,true);
+    arrow(c,[120,82],[150,82],M,1.3);
+    text(c,74,139,'6 square units',ink.letters,13,'center');
+    text(c,232,139,'24 square units',ink.letters,13,'center');
+  });
+  add('ratios','As the batch grows, each part of concentrate still pairs with three parts of water.',(c,t)=>{
+    const batches=1+Math.floor(fract(t/9)*3);
+    const amounts=[['Concentrate',batches,G],['Water',3*batches,A]];
+    amounts.forEach(([label,parts,colour],row)=>{
+      const y=42+row*41;
+      text(c,20,y+10,label,ink.letters,14);
+      for(let i=0;i<parts;i++){
+        c.fillStyle=rgba(colour,.35);c.fillRect(108+i*19,y,17,20);
+        c.strokeStyle=colour;c.lineWidth=1;c.strokeRect(108+i*19,y,17,20);
+      }
+      text(c,113+parts*19,y+10,String(parts),colour,15);
+    });
+    const concentrate=batches===1?'1 part':batches+' parts';
+    text(c,165,137,concentrate+' concentrate in '+(4*batches)+' parts total',G,15,'center');
+  });
+  add('equations','The lines meet at (6, 16), where both fares cost 16 for a distance of 6.',(c,t)=>{
+    const distance=Math.round(10*wave(t/12+.28));
+    const first=x=>4+2*x,second=x=>10+x;
+    const point=(x,y)=>[38+15*x,126-4*y];
+    arrow(c,point(0,0),point(10.7,0),M,1);arrow(c,point(0,0),point(0,25),M,1);
+    text(c,36,16,'Fare',M,11,'center');text(c,116,148,'Distance',M,11,'center');
+    for(const y of [10,20]){
+      path(c,[point(0,y),point(10,y)],rgba(M,.23),.7);
+      text(c,30,point(0,y)[1],String(y),M,10,'right');
+    }
+    for(const x of [0,6,10])text(c,point(x,0)[0],136,String(x),M,10,'center');
+    path(c,[point(0,first(0)),point(10,first(10))],A,1.8);
+    path(c,[point(0,second(0)),point(10,second(10))],B,1.8);
+    const a=point(distance,first(distance)),b=point(distance,second(distance));
+    path(c,[point(distance,0),[a[0],Math.min(a[1],b[1])]],rgba(G,.66),1);
+    glow(c,...a,2.8,A);glow(c,...b,2.8,B);
+    if(distance===6)circle(c,...a,6,G,null,1);
+    text(c,213,50,'x = '+distance,G,17);
+    text(c,213,77,'4 + 2x = '+first(distance),A,15);
+    text(c,213,99,'10 + x = '+second(distance),B,15);
+  });
+  add('functions','The marked point on the circle stays level with the point tracing the sine curve.',(c,t)=>{
+    const angle=TAU*fract(t/10+.125),radius=40;
+    const wheel=polar(64,78,radius,angle);
+    const graph=a=>[133+157*a/TAU,78-radius*Math.sin(a)];
+    axes(c,64,78,46,47);circle(c,64,78,radius,rgba(A,.78),null,1.5);
+    path(c,[[64,78],wheel],A,1.7);
+    arrow(c,[128,78],[304,78],M,.9);arrow(c,[133,125],[133,29],M,.9);
+    path(c,sample(graph,0,TAU),rgba(A,.36),1.2);
+    path(c,sample(graph,0,angle),A,2);
+    c.save();c.setLineDash([2,4]);path(c,[wheel,graph(angle)],rgba(G,.7),.9);c.restore();
+    glow(c,...wheel,2.8,G);glow(c,...graph(angle),2.8,G);
+    text(c,64,140,'Unit circle',ink.letters,13,'center');
+    text(c,133,140,'0',M,11,'center');text(c,211.5,140,'½ turn',M,11,'center');text(c,290,140,'1 turn',M,11,'center');
+    text(c,211,19,'Height',ink.letters,13,'center');
+  });
+  add('data-chance','When the strips have equal widths, the gold section shows which route had the higher proportion of delays.',(c,t)=>{
+    const stretch=Math.min(1,Math.max(0,2*wave(t/9)-.5));
+    const routes=[['A',3,10],['B',4,20]];
+    routes.forEach(([name,delayed,total],row)=>{
+      const x=88,y=38+row*66,step=mix(10,200/total,stretch);
+      text(c,22,y+9,'Route '+name,ink.letters,14);
+      for(let i=0;i<total;i++){
+        c.fillStyle=i<delayed?rgba(G,.76):rgba(A,.24);c.fillRect(x+i*step,y,step,18);
+        c.strokeStyle=i<delayed?G:A;c.lineWidth=.7;c.strokeRect(x+i*step,y,step,18);
+      }
+      text(c,x,y+34,delayed+' of '+total+' delayed ('+(100*delayed/total)+'%)',M,13);
+    });
+  });
+
   add('proofs','Each new square needs one more L-shaped border, made of the next odd number of tiles.',(c,t)=>{
     const n=1+Math.floor(fract(t/9+.40)*5), step=21,x0=45,y0=133;
     for(let i=0;i<5;i++)for(let j=0;j<5;j++){
@@ -404,6 +506,7 @@ const mathVisions = (() => {
   });
 
   const cycleSeconds={
+    counting:9,measurement:8,ratios:9,equations:12,functions:10,'data-chance':9,
     proofs:9,calculus:8,linear:TAU/.53,number:9,discrete:9,algebra:9,real:8,multi:TAU/.5,
     graphs:7,rings:7,topology:9,complex:TAU/.48,measure:10,several:11,probability:9,
     galois:TAU/.75,algnumber:8,algtop:8,differential:12,functional:8,random:8,
@@ -444,9 +547,9 @@ const mathVisions = (() => {
       if(canvas.getAttribute('aria-valuenow')!==percent)canvas.setAttribute('aria-valuenow',percent);
     }
     if(controls && id==='differential'){
-      const group=document.createElement('fieldset'),legend=document.createElement('legend');
-      group.className='mv-construction';legend.textContent='Construction';group.append(legend);
-      const buttons=['Surface','Path','Tangent'].map((title,index)=>{
+      const group=document.createElement('fieldset');
+      group.className='mv-construction';group.setAttribute('aria-label','Diagram layers');
+      const buttons=['Surface','Path','Tangent plane'].map((title,index)=>{
         const button=document.createElement('button');button.type='button';button.textContent=title;
         button.setAttribute('aria-pressed',String(construction===index));
         button.addEventListener('click',()=>{
@@ -468,7 +571,7 @@ const mathVisions = (() => {
     function seek(ms){ticks=((ms%duration)+duration)%duration;previous=0;paint();}
     canvas.addEventListener('keydown',e=>{
       let next=ticks;
-      const stepFraction=({proofs:1/5,discrete:1/4,rings:1/7,measure:1/4,fourier:1/8,graphs:1/5})[id]||.035;
+      const stepFraction=({counting:1/4,measurement:1/4,ratios:1/3,functions:1/8,'data-chance':1/4,proofs:1/5,discrete:1/4,rings:1/7,measure:1/4,fourier:1/8,graphs:1/5})[id]||.035;
       const step=duration*(e.shiftKey?Math.max(.15,stepFraction):stepFraction);
       if(e.key==='ArrowRight'||e.key==='ArrowUp')next+=step;
       else if(e.key==='ArrowLeft'||e.key==='ArrowDown')next-=step;

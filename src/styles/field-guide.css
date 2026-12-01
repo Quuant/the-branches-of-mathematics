@@ -1,4 +1,4 @@
-/* Facing-page typography, bookbinding, folio navigation and subject illustrations. */
+/* Subject typography, map decoration and navigation. */
 
 :root {
   --serif: "Baskervville","Palatino Linotype","Book Antiqua",Georgia,serif;
@@ -55,7 +55,6 @@ body { color: var(--ink); font-family: var(--sans); }
 
 /* Subject seals and stage lettering. */
 .at-rank-title { font: 700 10.5px/1.12 var(--sans); letter-spacing: .12em; }
-.at-rank-mark { font: italic 16px/1 var(--serif); }
 .at-badge {
   filter: none; transform-origin: 50% 50%;
   background: center/100% 100% no-repeat url("../art/tile-flourish.svg");
@@ -66,7 +65,7 @@ body { color: var(--ink); font-family: var(--sans); }
 .at-selected .at-badge {
   transform: translateY(-1px) scale(1.09); filter: drop-shadow(0 2px 2px #8c622d38);
 }
-.at-axis, .at-facets, .at-crown, .at-frame path, .at-aureole, .at-polar, .at-orbit {
+.at-axis, .at-facets, .at-frame path, .at-aureole, .at-polar, .at-orbit {
   display: none;
 }
 .at-badge .at-casing, .at-badge .at-casing-gold { stroke-linejoin: round; }
@@ -92,60 +91,49 @@ body { color: var(--ink); font-family: var(--sans); }
   justify-content: flex-start; min-height: 35px; margin: 0 3px 0 8px; padding: 6px 1px;
   border-top: 1px solid #aa936a78; font-size: 10px;
 }
-.tree-foot .map-hint { margin-left: auto; }
 .tree-foot .legend-sel i { box-shadow: none; }
 
-/* Facing folio. */
+/* Subject details. */
 #desktop-dock { position: relative; top: 0; min-width: 0; }
 #subject-panel { border: 0; border-right: 6px solid #dfcfad; height: calc(var(--sky-h) + 80px); }
 .panel-top {
   min-height: 45px; margin: 0 15px 0 21px; padding: 4px 1px; gap: 6px; background: none;
   border-bottom: 1px solid #aa936a78;
 }
-.panel-label { font: 650 9px/1.1 var(--sans); letter-spacing: .16em; }
-.panel-top>div { gap: 1px; }
 .panel-body { padding: 16px 21px 20px 25px; }
-.subject-taxonomy {
-  font-weight: 650; font-size: 9px; letter-spacing: .08em; padding-right: 25px;
-  line-height: 1.4; gap: 5px;
+.subject-pager {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--rule);
 }
-#folio-number { font: italic 11px/1.25 var(--serif); letter-spacing: 0; text-transform: none; }
-.folio-pager {
-  display: inline-flex; align-items: center; gap: 3px; margin-left: auto;
-  white-space: nowrap;
+.subject-pager button {
+  display: flex; align-items: center; gap: 5px; background: none; text-align: left;
+  min-height: 32px; padding: 2px; font: 500 12px/1.35 var(--sans); color: var(--gold);
 }
-.folio-turn {
-  background: none; padding: 0 2px; min-width: 16px; height: 20px; display: inline-grid;
-  place-items: center;
-}
-.folio-turn svg { width: 12px; height: 12px; }
+.subject-pager .ico { width: 14px; height: 14px; }
+#subject-next { grid-column: 2; justify-content: end; text-align: right; }
+.subject-pager button:hover span, #previous:hover { text-decoration: underline; text-underline-offset: 3px; }
 #subject-title {
   font: 500 clamp(26px,2.4vw,36px)/1.07 var(--serif); letter-spacing: -.035em;
   margin: 8px 0 9px;
 }
 .panel-body:has(#vision) #vision { margin: 12px 0 14px; }
-.subject-idea h3, .use-block h3, .requirements h3, .details-section h4 {
+.use-block h3, .requirements h3, .details-section h4 {
   font-family: var(--sans); letter-spacing: .115em;
 }
-.subject-idea p, .use-block p, .requirements p { font: 400 14px/1.48 var(--serif); }
+#subject-summary, .use-block p, .requirements p { font: 400 14px/1.48 var(--serif); }
 #essence { font: italic 17px/1.3 var(--serif); }
-.subject-idea #essence { margin: 2px 0 5px; }
-.details-section p { font-size: 13px; }
+.details-section p { font: 400 13px/1.48 var(--serif); }
+#subject-topics { margin-top: 16px; }
+#subject-topics .details-section { margin: 0; border-top: 1px solid var(--edge); }
+#subject-topics .details-section:last-child { border-bottom: 1px solid var(--edge); }
+#subject-topics summary { padding: 8px 0; }
+#subject-topics p { margin: 0 0 10px 12px; }
+#subject-check { border-left: 2px solid var(--fine-gold); padding-left: 10px; }
 .req-link { border: 1px solid #b2a18189; border-radius: 1px; padding: 8px; gap: 8px; }
 .req-sigil { border-radius: 1px; border: 1px solid #b2945e; }
 #learn-toggle { border: 1px solid #b29a6e; border-radius: 2px; font-size: 10px; padding: 4px 6px; }
 #learn-toggle:hover { box-shadow: none; }
 
-/* Bookmark ribbon. */
-.codex-ribbon {
-  position: absolute; right: 16px; top: 44px; z-index: 5; display: grid;
-  place-items: start center; padding: 5px 0 0; width: 19px; height: 30px; border: 0;
-  border-top: 1px solid #aa8971; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);
-  transition: height .25s,background .25s;
-}
-.codex-ribbon .ico, .codex-ribbon svg { width: 12px; height: 12px; }
-.codex-ribbon:hover, .codex-ribbon:focus-visible { height: 36px; }
-.codex-ribbon:focus-visible { outline: 0; }
 .atlas-dialog, #mobile-sheet { border: 1px solid #947948; border-radius: 3px; }
 .searchbox { border: 1px solid #b3a17d; border-radius: 1px; }
 @media (max-width:1150px) {
@@ -153,8 +141,6 @@ body { color: var(--ink); font-family: var(--sans); }
   .tree-frame { padding-right: 7px; }
   .panel-body { padding: 15px 14px 18px 20px; }
   .panel-top { margin: 0 10px 0 15px; }
-  .codex-ribbon { right: 12px; }
-  .tree-foot .map-hint { font-size: 9px; }
 }
 
 @media (max-width:850px) {
@@ -168,7 +154,6 @@ body { color: var(--ink); font-family: var(--sans); }
   #mobile-sheet[open] { border-radius: 4px 4px 0 0; }
   #mobile-sheet .panel-top { padding: 4px 0; margin: 0 12px; min-height: 42px; }
   #mobile-sheet .panel-body { padding: 15px 17px max(16px,env(safe-area-inset-bottom)); }
-  #mobile-sheet .codex-ribbon { top: 42px; }
 }
 
 @media (max-width:600px) {
@@ -182,7 +167,6 @@ body { color: var(--ink); font-family: var(--sans); }
   .tree-label>.ico { width: 13px; }
   #tree-metadata { font-size: 8px; padding-left: 4px; }
   .tree-foot { min-height: 25px; margin-left: 3px; font-size: 9px; padding: 4px 0; }
-  .tree-foot .map-hint { display: none; }
   .chart-controls button { width: 22px; height: 24px; }
   .chart-controls>i { margin: 0 1px; }
   .mobile-panel { font-size: 11px; padding: 7px 9px; }
@@ -195,5 +179,4 @@ body { color: var(--ink); font-family: var(--sans); }
 
 @media (max-width:600px) {
   .mast nav button, .mast nav button.search-launch { min-width: 32px; }
-  .tree-foot::after { content: "Swipe to explore →"; margin-left: auto; }
 }

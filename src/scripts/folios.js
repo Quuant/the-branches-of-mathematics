@@ -1,96 +1,101 @@
-const folioReader = (() => {
-  const root = document.documentElement;
+const subjectReader = (() => {
   const get = id => document.getElementById(id);
-  const say = message => { get('announcement').textContent = message; };
-  const store = (key,value) => {
-    try { localStorage.setItem(key,value);return true; }
-    catch { return false; }
-  };
-  const read = key => {
-    try { return localStorage.getItem(key); }
-    catch { return null; }
-  };
-
-  const key='math-atlas-codex-folios-v1',bookmarks=new Set();
-  const folios=new Map(SUBJECTS.map((s,i)=>[s.id,{subject:s,number:i+1}]));
-  try{
-    const list=JSON.parse(read(key)||'[]');
-    if(Array.isArray(list))list.filter(id=>folios.has(id)).forEach(id=>bookmarks.add(id));
-  }catch{}
-  let selected=null,turnTimer=null;
-  const roman = value => {
-    let n=value,label='';
-    for(const [amount,mark] of [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]){
-      while(n>=amount){label+=mark;n-=amount;}
+  const positions = new Map(SUBJECTS.map((subject, index) => [subject.id, index]));
+  // Keep the original key so existing readers retain their bookmarks.
+  const storageKey = 'math-atlas-codex-folios-v1';
+  const bookmarks = new Set();
+  let selected = null, turnTimer = null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(saved)) {
+      saved.filter(id => positions.has(id)).forEach(id => bookmarks.add(id));
     }
-    return label;
-  };
-  function showMark(){
-    if(!selected)return;
-    const mark=get('bookmark-toggle'),saved=bookmarks.has(selected.id);
-    mark.setAttribute('aria-pressed',String(saved));
-    mark.setAttribute('aria-label',(saved?'Remove bookmark from ':'Bookmark ')+selected.title);
-    mark.title=saved?'Remove this bookmark':'Bookmark this folio';
-    const count=get('bookmark-count');
-    if(count)count.textContent=bookmarks.size;
-    document.querySelectorAll('#tree-host [data-subject]').forEach(node=>{
-      node.classList.toggle('at-bookmarked',bookmarks.has(node.dataset.subject));
+  } catch {}
+
+  function showBookmark() {
+    const button = get('bookmark-toggle');
+    const saved = bookmarks.has(selected.id);
+    button.setAttribute('aria-pressed', String(saved));
+    button.setAttribute('aria-label', 'Bookmark ' + selected.title);
+    button.title = saved ? 'Remove bookmark' : 'Bookmark this subject';
+    document.querySelectorAll('#tree-host [data-subject]').forEach(node => {
+      node.classList.toggle('at-bookmarked', bookmarks.has(node.dataset.subject));
     });
   }
-  function fillIndex(){
-    const list=get('bookmarked-folios');
+
+  function showBookmarks() {
+    const list = get('bookmarked-subjects');
     list.replaceChildren();
-    if(!bookmarks.size){
-      const explanation=document.createElement('p');
-      explanation.textContent='Select the ribbon on a subject’s page to keep your place here.';
-      list.append(explanation);
-      return;
+    if (!bookmarks.size) {
+      const empty = document.createElement('p');
+      empty.textContent = 'Use the bookmark button on a subject to save it here.';
+      list.append(empty);
     }
-    for(const [id,{subject,number}] of folios){
-      if(!bookmarks.has(id))continue;
-      const button=document.createElement('button');
-      button.type='button';button.className='drow';button.dataset.open=id;
-      const plate=document.createElementNS('http://www.w3.org/2000/svg','svg');
-      plate.setAttribute('class','mini-glyph');plate.setAttribute('viewBox','0 0 32 32');
-      plate.setAttribute('aria-hidden','true');plate.style.color=BRANCH_COLORS[subject.branch];
-      plate.innerHTML=subjectGlyph(id);
-      const text=document.createElement('span'),title=document.createElement('strong'),folio=document.createElement('small');
-      title.textContent=subject.title;folio.textContent='Folio '+roman(number);
-      text.append(title,folio);button.append(plate,text);
+    for (const subject of SUBJECTS) {
+      if (!bookmarks.has(subject.id)) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'drow';
+      button.dataset.open = subject.id;
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('class', 'mini-glyph');
+      icon.setAttribute('viewBox', '0 0 32 32');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.style.color = BRANCH_COLORS[subject.branch];
+      icon.innerHTML = subjectGlyph(subject.id);
+      const title = document.createElement('strong');
+      title.textContent = subject.title;
+      button.append(icon, title);
       list.append(button);
     }
+    get('bookmarks-dialog').showModal();
   }
-  get('bookmark-toggle').addEventListener('click',()=>{
-    if(!selected)return;
-    const add=!bookmarks.has(selected.id);
-    if(add)bookmarks.add(selected.id);else bookmarks.delete(selected.id);
-    const persisted=store(key,JSON.stringify([...bookmarks]));
-    get('bookmark-storage-message').hidden=persisted;
-    showMark();
-    say(selected.title+(add?' bookmarked.':' removed from bookmarks.')+(persisted?'':' Saved for this session.'));
-  });
-  get('bookmarks-open').addEventListener('click',()=>{
-    fillIndex();get('bookmarks-dialog').showModal();
-  });
-  function inspect(subject,changed){
-    const previous=selected;
-    selected=subject;
-    const number=folios.get(subject.id).number;
-    get('folio-number').textContent='Folio '+roman(number);
-    for(const [button,target] of [[get('folio-prev'),SUBJECTS[number-2]],[get('folio-next'),SUBJECTS[number]]]){
-      button.disabled=!target;
-      if(target){
-        button.dataset.inspect=target.id;
-        button.title=button.getAttribute('aria-label')+' · '+target.title;
-      }else delete button.dataset.inspect;
+
+  get('bookmarks-open').addEventListener('click', showBookmarks);
+  get('bookmark-toggle').addEventListener('click', () => {
+    if (!selected) return;
+    const add = !bookmarks.has(selected.id);
+    if (add) bookmarks.add(selected.id);
+    else bookmarks.delete(selected.id);
+    const storageMessage = get('bookmark-storage-message');
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...bookmarks]));
+      storageMessage.hidden = true;
+    } catch {
+      storageMessage.hidden = false;
     }
-    showMark();
-    if(!previous||!changed||root.classList.contains('motion-off'))return;
-    const page=get('subject-scroll');
-    clearTimeout(turnTimer);page.classList.remove('page-turning');
+    showBookmark();
+    get('announcement').textContent = selected.title + (add ? ' bookmarked.' : ' removed from bookmarks.')
+      + (storageMessage.hidden ? '' : ' Saved for this session only.');
+  });
+
+  function setNeighbour(button, target, label) {
+    button.hidden = !target;
+    if (!target) {
+      delete button.dataset.inspect;
+      return;
+    }
+    button.dataset.inspect = target.id;
+    button.querySelector('span').textContent = target.title;
+    button.setAttribute('aria-label', label + ', ' + target.title);
+    button.title = label;
+  }
+
+  function inspect(subject, changed) {
+    const previous = selected;
+    selected = subject;
+    const index = positions.get(subject.id);
+    setNeighbour(get('subject-prev'), SUBJECTS[index - 1], 'Previous subject');
+    setNeighbour(get('subject-next'), SUBJECTS[index + 1], 'Next subject');
+    showBookmark();
+    if (!previous || !changed || document.documentElement.classList.contains('motion-off')) return;
+    const page = get('subject-scroll');
+    clearTimeout(turnTimer);
+    page.classList.remove('page-turning');
     void page.offsetWidth;
     page.classList.add('page-turning');
-    turnTimer=setTimeout(()=>page.classList.remove('page-turning'),600);
+    turnTimer = setTimeout(() => page.classList.remove('page-turning'), 600);
   }
+
   return {inspect};
 })();

@@ -1,83 +1,351 @@
 [
   {
+    "id": "counting",
+    "title": "Counting & Arithmetic",
+    "stage": 0,
+    "branch": "foundations",
+    "essence": "What stays the same when you rearrange the things you are counting?",
+    "use": "Lay out twelve objects in three rows of four. Turn the array through a quarter turn and it has four rows of three. Both products count the same objects. Dividing twelve by four recovers the number of groups of four.",
+    "summary": "Give each object one counting word, in order, and the last word tells you how many there are. An empty collection has zero objects. You can compare two collections before you know either count. Pair their objects off one by one and see which collection has any left over.",
+    "ready": "You can begin with a handful of objects. Try touching each one once as you count.",
+    "goal": "Read, write and compare whole numbers, explain place value, and choose an operation for combining, comparing, grouping or sharing quantities.",
+    "check": "Twelve objects lie in three rows of four. You slide the rows farther apart. How can you tell there are still twelve without counting again?",
+    "prereqs": [],
+    "search": "number sense cardinality counting zero order addition subtraction multiplication division arithmetic place value whole numbers factors multiples",
+    "topics": [
+      {
+        "title": "Place value",
+        "text": "Bundle ten ones into a ten, then ten tens into a hundred. In 24, the 2 counts tens and the 4 counts ones. In 204, the zero holds the place for tens."
+      },
+      {
+        "title": "The four operations",
+        "text": "Addition joins collections. Subtraction undoes addition or finds how far apart two counts are. Multiplication counts equal groups. Division can ask how many groups fit or how much each group gets."
+      },
+      {
+        "title": "Factors and remainders",
+        "text": "Twelve objects make three full groups of four, so four is a factor of twelve. Fourteen objects make three full groups of four with two left over. That two is the remainder."
+      }
+    ]
+  },
+  {
+    "id": "measurement",
+    "title": "Geometry & Measurement",
+    "stage": 1,
+    "branch": "geometry",
+    "essence": "How do you turn a shape you can see into a measurement someone else can reproduce?",
+    "use": "Cover a rectangle with three rows of two square tiles. Double the length of each side and the larger rectangle holds four copies of the original. Its perimeter doubles, while its area grows from six square tiles to twenty-four.",
+    "summary": "Line up two edges at one end to see which is longer. Repeating one fixed length along an edge gives a measurement and a unit. You can then describe a shape to someone who has never seen it. Which measurements will they need to reproduce a rectangle, and which to reproduce a circle?",
+    "ready": "Can you count a row of tiles and work out how many tiles there are in three equal rows?",
+    "goal": "Choose units for length, area, volume and angle. Predict how an enlargement changes measurements, and use Pythagoras’ theorem to find a diagonal.",
+    "check": "A rectangle measures three tiles by two. You double its width but keep its height. How many tiles cover it now, and why?",
+    "prereqs": [
+      {
+        "id": "counting",
+        "why": "Counting equal units gives a length. Adding side lengths gives a perimeter, and multiplying rows by columns counts the unit squares in a rectangle."
+      }
+    ],
+    "search": "shape distance angle measurement length perimeter area volume units Euclidean geometry triangles circles symmetry congruence similarity scale right triangles Pythagoras Pythagorean theorem",
+    "topics": [
+      {
+        "title": "Length, area and volume",
+        "text": "Trace the boundary of a shape to measure its perimeter. Cover its face with unit squares to measure area, or fill a solid with unit cubes to measure volume. The shape being measured determines the kind of unit you count."
+      },
+      {
+        "title": "Angles and similarity",
+        "text": "An angle measures a turn. A right angle is a quarter turn, or 90°. Sliding, turning or reflecting a figure preserves its lengths and angles. Enlarging it multiplies all lengths by the same factor. Two figures are similar if such moves and a uniform scaling can bring one onto the other."
+      },
+      {
+        "title": "The diagonal of a rectangle",
+        "text": "A diagonal cuts a rectangle into right triangles. For each triangle, Pythagoras’ theorem says that the squares on the two shorter sides have the same total area as the square on the longest side. A rectangle 3 by 4 therefore has a diagonal of 5, since 3 × 3 + 4 × 4 = 5 × 5."
+      }
+    ]
+  },
+  {
+    "id": "ratios",
+    "title": "Fractions, Ratios & Rates",
+    "stage": 1,
+    "branch": "foundations",
+    "essence": "How can two different pairs of numbers describe the same mixture?",
+    "use": "Mix one measure of concentrate with three measures of water. Concentrate makes up one of four equal measures in the drink. Two measures of concentrate with six of water give the same strength. Written three ways, the fraction of concentrate is 1/4, 0.25 or 25%.",
+    "summary": "Divide a unit into equal parts to measure between whole numbers. Three fourths means three of the four equal parts. A fraction can also compare quantities. Choosing the whole matters. The fraction of a drink that is concentrate answers a different question from the number of measures of water per measure of concentrate.",
+    "ready": "Can you share twelve objects equally among three people and explain how many each receives?",
+    "goal": "Locate signed numbers and fractions on a number line, connect fractions to decimals and percentages, and use unit rates to scale or compare quantities.",
+    "check": "You mix three measures of concentrate with nine of water. Why is the drink one quarter concentrate even though the ratio of concentrate to water is one to three?",
+    "prereqs": [
+      {
+        "id": "counting",
+        "why": "Equal sharing gives a fraction its meaning. Counting equal groups explains why multiplying both terms of a ratio preserves it."
+      }
+    ],
+    "search": "fractions decimals percentages number line integers negative signed numbers rational numbers division ratio proportion scaling unit rate speed",
+    "topics": [
+      {
+        "title": "A signed number line",
+        "text": "Place zero at a reference point, for instance sea level. Units to the right count positive values and units to the left count negative ones. Halfway between −2 and −1 is −1.5. Moving three units to the right from −2 gives 1."
+      },
+      {
+        "title": "Equivalent fractions",
+        "text": "Split each half into two equal pieces and one half becomes two quarters. This explains why 1/2 + 1/4 = 2/4 + 1/4 = 3/4. The same number written in tenths and hundredths is 0.75. Written per hundred, it is 75%."
+      },
+      {
+        "title": "Ratios and unit rates",
+        "text": "Multiplying both quantities by the same factor preserves their ratio. A unit rate compares with one unit of the second quantity. Travelling 90 km in 2 hours gives an average rate of 45 km per hour."
+      }
+    ]
+  },
+  {
+    "id": "equations",
+    "title": "Algebra & Equations",
+    "stage": 2,
+    "branch": "algebra",
+    "essence": "How can a letter stand for any distance in one sentence and a particular distance in the next?",
+    "use": "One fare starts at 4 and adds 2 per kilometre. Another starts at 10 and adds 1 per kilometre. For a trip of x kilometres the fares are 4 + 2x and 10 + x. Setting them equal gives x = 6. The point (6, 16) lies on both fare lines because both trips cost 16 there.",
+    "summary": "A letter can stand for a number. An expression gives a calculation, while an equation says that two expressions have the same value. Subtracting the same quantity from both sides preserves their equality. This lets you turn a question about an unknown number into one you can answer.",
+    "ready": "Can you use a starting charge and a price per kilometre to work out a fare for a particular distance?",
+    "goal": "Rearrange formulas, solve linear equations and inequalities, and solve simple quadratic equations. Locate the solutions of simultaneous linear equations on a graph.",
+    "check": "Suppose the second fare starts at 12 and still adds 1 per kilometre. At what distance are the fares equal now, and how can you verify your answer in both formulas?",
+    "prereqs": [
+      {
+        "id": "ratios",
+        "why": "A unit rate becomes the coefficient in a formula such as fare = starting charge + rate × distance. Fractions and signed numbers let you solve for unknown values."
+      }
+    ],
+    "search": "school algebra expressions symbols variables substitution equations equality inequalities plane coordinates systems simultaneous linear equations powers roots expansion factorisation complex numbers imaginary unit conjugates complex arithmetic",
+    "topics": [
+      {
+        "title": "Powers, roots and quadratics",
+        "text": "The power x² means x × x. Both 3 and −3 square to 9, so x² = 9 has two solutions. The radical √9 names the nonnegative square root, 3. Factoring solves other quadratic equations too. Since x² − x = x(x − 1), its zeros are 0 and 1."
+      },
+      {
+        "title": "Inequalities",
+        "text": "An inequality orders two quantities. When a fare is at most 16, it can equal 16 or fall below it. The condition 4 + 2x ≤ 16 gives x ≤ 6. Multiplication by a negative number reverses order, as 2 < 6 but −2 > −6."
+      },
+      {
+        "title": "Coordinates and simultaneous equations",
+        "text": "The first number of a coordinate pair locates a point horizontally and the second vertically. Plot distance across and fare up. Each fare formula traces a line, and every common point of the two lines gives a pair that satisfies both equations."
+      },
+      {
+        "title": "Complex numbers",
+        "text": "The equation x² = −1 has solutions once we introduce i with i² = −1. A complex number a + bi is the point (a, b) in the plane. Multiplication uses the usual expansion rules. For instance, (1 + i)(1 − i) = 1 − i² = 2. The two factors are complex conjugates."
+      }
+    ]
+  },
+  {
+    "id": "data-chance",
+    "title": "Data & Chance",
+    "stage": 2,
+    "branch": "probability",
+    "essence": "When does a larger count represent a smaller share?",
+    "use": "Three of ten recorded journeys on route A ran late. On route B four of twenty ran late. A bar chart of counts makes B look worse. Using all journeys on each route as the denominator gives delay rates of 30% for A and 20% for B.",
+    "summary": "Record one observation for each case. A table or chart can show how often each value occurs. A proportion can describe what happened in a sample. To estimate a future chance from it, ask how well that sample represents future cases.",
+    "ready": "Can you express three out of ten as a fraction or a percentage?",
+    "goal": "Read and compare distributions, choose a summary for a set of measurements, and distinguish an observed frequency from a probability calculated under assumptions.",
+    "check": "Two more journeys on route B run late. What fraction of its twenty-two journeys were delayed, and which route now has the higher recorded delay rate?",
+    "prereqs": [
+      {
+        "id": "ratios",
+        "why": "A frequency becomes a proportion when you divide by the total. Using the same unit, such as a percentage, lets you compare samples of different sizes."
+      }
+    ],
+    "search": "data statistics charts frequency distributions histogram mean median range variation variability descriptive statistics sampling sample space randomness elementary probability proportions",
+    "topics": [
+      {
+        "title": "Centre and spread",
+        "text": "Three waits of 2, 3 and 7 minutes total 12 minutes. If shared equally they would average 4 minutes each, the mean. The middle ordered value is 3, the median. With an even number of values, average the middle two. The range is the longest wait minus the shortest, or 5 minutes."
+      },
+      {
+        "title": "Outcomes in a model",
+        "text": "If a six-sided die is fair, all six faces have equal chance. Three show even numbers, so the probability of an even result is 3/6. In six actual throws the number of even results can differ from three."
+      },
+      {
+        "title": "Conditional probability",
+        "text": "Choose one of the recorded journeys at random, giving each the same chance. If you know it was delayed, only seven journeys remain possible, four of them on B. The chance of B given a delay is 4/7. If you know the route was B, the chance of a delay is 4/20. The information changes which journeys count in the denominator."
+      }
+    ]
+  },
+  {
+    "id": "functions",
+    "title": "Functions, Graphs & Trigonometry",
+    "stage": 3,
+    "branch": "analysis",
+    "essence": "How much can the shape of a graph tell you about the rule that produced it?",
+    "use": "Mark a point on the rim of a wheel. Its horizontal and vertical positions repeat after each turn. On a circle of radius one, a point starting at the right and turning anticlockwise has coordinates (cos θ, sin θ) after an angle θ. Plotting its height against the angle traces a sine wave. One radian sweeps out an arc of length one on this circle. A full turn is 2π radians.",
+    "summary": "A function gives exactly one output for each allowed input. A table lists input-output pairs, and a graph places them in the plane. Looking at how the output responds to equal steps in the input often tells you which kind of rule you are seeing.",
+    "ready": "Can you plot an ordered pair, rearrange a formula and describe a quarter turn?",
+    "goal": "Move among formulas, tables and graphs for linear, quadratic, exponential, logarithmic and trigonometric functions. Read slope as a rate and use the unit circle to explain periodicity.",
+    "check": "A point on the unit circle starts at the right, at height zero. During one anticlockwise turn, at which quarter turns is its height highest, lowest and back at zero? Use those points to sketch one cycle of sine.",
+    "prereqs": [
+      {
+        "id": "equations",
+        "why": "Formulas produce input-output pairs, and coordinates put those pairs on a graph. Solving an equation recovers the inputs that give a chosen output."
+      },
+      {
+        "id": "measurement",
+        "why": "Angles measure rotation, and similar right triangles explain why the trigonometric ratios for an angle stay the same as a triangle changes size."
+      }
+    ],
+    "search": "precalculus functions graphs polynomials quadratics powers radicals logarithms exponentials inverse functions transformations average rate slope sequences trigonometry right triangles radians unit circle sine cosine tangent",
+    "topics": [
+      {
+        "title": "Lines and quadratics",
+        "text": "Adding 1 to x always adds 2 to the value of 4 + 2x, so its graph is a straight line. The square function y = x² takes values 0, 1, 4 and 9 at inputs 0, 1, 2 and 3. Its increases grow, and opposite inputs have the same square. Its graph is a parabola."
+      },
+      {
+        "title": "Exponentials and logarithms",
+        "text": "For y = 2ˣ, adding 1 to the input doubles the output. A logarithm reverses that question. Since 2³ = 8, the base-two logarithm of 8 is 3."
+      },
+      {
+        "title": "Triangles and the unit circle",
+        "text": "In a right triangle, divide the side opposite an acute angle by the longest side to find its sine. Use the adjacent leg instead to find its cosine. Similar triangles give the same ratios. On a circle of radius one, these are the vertical and horizontal coordinates of the point at that angle. Their ratio, sine divided by cosine, gives the tangent wherever cosine is nonzero."
+      },
+      {
+        "title": "Average rate of change",
+        "text": "On y = x², moving from x = 1 to x = 3 changes the output from 1 to 9. Divide the rise of 8 by the run of 2. The result, 4, is the slope of the straight line joining the two points."
+      }
+    ]
+  },
+  {
     "id": "proofs",
     "title": "Proof Writing",
-    "stage": 0,
+    "stage": 4,
     "branch": "foundations",
     "essence": "Why should a pattern that works for a hundred examples keep working forever?",
     "use": "Build a square from a single tile by adding an L-shaped border at each step. The borders use 3, 5, 7, … tiles. Counting the finished square two ways gives 1 + 3 + ⋯ + (2n − 1) = n².",
     "summary": "A proof explains why a claim follows from its assumptions. Every step has to work for every case the claim covers. One counterexample can show exactly where an argument fails.",
     "ready": "Can you substitute numbers into a formula and give an example of an even integer? You can start here.",
-    "goal": "Write a short proof from definitions, negate a statement correctly and use a counterexample to disprove a claim.",
-    "prereqs": [],
-    "search": "logic introduction to proofs sets relations mathematical reasoning"
+    "goal": "Negate a quantified statement, test a claim about sets or functions with a counterexample, and prove a claim directly, by contradiction or by induction.",
+    "prereqs": [
+      {
+        "id": "equations",
+        "why": "Writing an even integer as 2k lets one calculation stand for every even integer. Algebra gives you a language for general claims and the rules to justify each step."
+      }
+    ],
+    "search": "logic introduction to proofs mathematical reasoning sets subsets preimage bijection equivalence relations quantifiers induction contradiction",
+    "topics": [
+      {
+        "title": "Quantifiers and counterexamples",
+        "text": "For every integer n there is a larger integer m. Choosing m = n + 1 proves this for each n. Reversing the order would claim that one m exceeds every integer n. Taking n = m disproves that claim."
+      },
+      {
+        "title": "Contradiction and induction",
+        "text": "Suppose there were a largest integer N. Then N + 1 would be a larger integer, contradicting the assumption. Induction uses a different argument. The first odd number is 1 = 1². If the first n odd numbers sum to n², adding the next odd number gives n² + 2n + 1 = (n + 1)². Starting at 1, the claim follows for every positive integer."
+      },
+      {
+        "title": "Sets and equivalence relations",
+        "text": "Two integers have the same parity when their difference is even. Each integer has the same parity as itself, swapping the pair preserves parity, and two even differences add to an even difference. These three properties make same parity an equivalence relation. Its classes are the even and the odd integers. Their union is all integers and their intersection is empty."
+      },
+      {
+        "title": "Composition, preimages and bijections",
+        "text": "On the integers let f(n) = n² and g(n) = n + 1. Applying g and then f gives (n + 1)². The preimage of {4} under f is {−2, 2}, the set of all inputs sent to 4. Every integer m has exactly one preimage m − 1 under g. That makes g a bijection."
+      }
+    ]
   },
   {
     "id": "calculus",
     "title": "Single-variable Calculus",
-    "stage": 0,
+    "stage": 4,
     "branch": "analysis",
     "essence": "What can an instant tell you about an entire journey?",
     "use": "A speedometer measures one moment at a time. Integrating its readings reconstructs the distance travelled.",
     "summary": "A derivative measures how fast a quantity changes at an instant. An integral adds up changes over an interval. The fundamental theorem of calculus connects those two operations.",
     "ready": "Can you sketch a quadratic, rearrange an equation and use sine, cosine and exponentials?",
     "goal": "Differentiate and integrate elementary functions, use the fundamental theorem of calculus and test familiar series for convergence.",
-    "prereqs": [],
+    "prereqs": [
+      {
+        "id": "functions",
+        "why": "The slope between two points on a function's graph is an average rate of change. As the interval shrinks, the limiting slope gives the derivative when that limit exists."
+      }
+    ],
     "search": "calculus I II derivatives integrals sequences series"
   },
   {
     "id": "linear",
     "title": "Linear Algebra",
-    "stage": 0,
+    "stage": 4,
     "branch": "algebra",
     "essence": "Which directions survive a transformation unchanged except for scale?",
     "use": "Describe a rotation in any coordinate system, or find the axis that stays fixed while a solid turns.",
     "summary": "A linear transformation is determined by where it sends a handful of basic vectors. Once you know their images, you can work out what happens to every combination of them.",
     "ready": "Can you solve a pair of simultaneous equations and work with coordinates in the plane?",
-    "goal": "Find a basis, describe a linear transformation in coordinates and explain what its eigenvectors tell you.",
-    "prereqs": [],
-    "search": "vectors matrices determinants vector spaces dimension"
+    "goal": "Find bases for the kernel and image of a linear map, compute an orthogonal projection, and interpret the determinant and eigenvectors of a square matrix.",
+    "prereqs": [
+      {
+        "id": "equations",
+        "why": "Solving two linear equations in the plane means finding the coordinates their lines share. Linear algebra uses the same idea to describe solutions in higher dimensions."
+      }
+    ],
+    "search": "vectors matrices determinants vector spaces dimension kernel image inner product orthogonality orthogonal projection determinant trace change of basis invariant subspace",
+    "topics": [
+      {
+        "title": "Kernels and images",
+        "text": "The projection P(x, y) = (x, 0) keeps every vector on the horizontal axis and sends every vector on the vertical axis to zero. The horizontal axis is its image, the vertical axis its kernel. Every vector splits uniquely into a sum from these two subspaces."
+      },
+      {
+        "title": "Inner products and projection",
+        "text": "Project (2, 0) onto the line spanned by (1, 1). The point (1, 1) lies on the line, and the difference (1, −1) has dot product zero with its direction. This perpendicular split gives the closest point on the line."
+      },
+      {
+        "title": "Determinant and trace",
+        "text": "The diagonal matrix with entries 2 and 3 sends (x, y) to (2x, 3y). It stretches a unit square to area 6, its determinant, and the nonzero determinant tells us the map is invertible. Its trace is the sum of its diagonal entries, 5. Both numbers stay the same when the same linear map is written in another basis."
+      }
+    ]
   },
   {
     "id": "number",
     "title": "Elementary Number Theory",
-    "stage": 1,
+    "stage": 5,
     "branch": "algebra",
     "essence": "What patterns survive when you keep only the remainder of a division?",
     "use": "A repeating schedule becomes an equation on a clock. Congruences tell you when several schedules can coincide again.",
     "summary": "Number theory studies the arithmetic of whole numbers. Prime factors tell you what divides a number, while remainders reveal patterns that repeat across infinitely many integers.",
-    "ready": "Can you use the definition of divisibility in a short proof and follow an induction argument?",
-    "goal": "Compute greatest common divisors and use congruences to solve integer equations.",
+    "ready": "If d divides n when n = dk for some integer k, can you show that the sum of two multiples of d is also a multiple of d?",
+    "goal": "Use unique prime factorisation to test divisibility, compute greatest common divisors and solve congruences involving integers.",
     "prereqs": [
       {
         "id": "proofs",
         "why": "Divisibility arguments use definitions, contradiction and induction."
       }
     ],
-    "search": "prime numbers modular arithmetic elementary number theory"
+    "search": "prime numbers modular arithmetic elementary number theory unique prime factorisation factorization fundamental theorem of arithmetic greatest common divisor divisibility",
+    "topics": [
+      {
+        "title": "Unique prime factorisation",
+        "text": "You can split 60 as 6 × 10 or as 4 × 15. Factoring either way gives the same primes, 2 × 2 × 3 × 5. Every integer greater than one has a unique factorisation into primes up to their order. A positive integer divides 60 precisely when its prime factors occur in 60 with at least the required multiplicities."
+      }
+    ]
   },
   {
     "id": "discrete",
     "title": "Discrete Mathematics",
-    "stage": 1,
+    "stage": 5,
     "branch": "discrete",
     "essence": "How can you count an enormous collection without listing everything in it?",
     "use": "To get four blocks east and three north in seven steps, choose which three steps go north. Those choices count every shortest route across the grid.",
     "summary": "Discrete mathematics studies objects you can distinguish and count, such as arrangements, paths and choices. A clever pairing or a rule for building a larger case can reveal the count all at once.",
     "ready": "Can you describe a subset, write down a bijection between two small sets and follow an inductive proof?",
-    "goal": "Choose a counting method, justify a recurrence and prove a combinatorial identity.",
+    "goal": "Count finite choices with and without repetition, justify a recurrence and prove a counting identity by counting the same collection two ways.",
     "prereqs": [
       {
         "id": "proofs",
         "why": "Counting proofs use bijections and induction to justify why a count works."
       }
     ],
-    "search": "combinatorics counting recurrences finite structures"
+    "search": "combinatorics counting recurrences finite structures finite sets ordered choices combinations permutations sampling without replacement double counting incidences",
+    "topics": [
+      {
+        "title": "Ordered and unordered choices",
+        "text": "Choose a chair and a secretary from four people. There are four choices for chair and three remaining choices for secretary, giving 12 assignments. Choosing two members for an unranked committee counts each pair twice in those 12 assignments, so there are six committees."
+      },
+      {
+        "title": "Counting two ways",
+        "text": "At a gathering, add up the number of handshakes each person made. Each handshake contributes to two people's totals. The sum is twice the number of handshakes. The same argument applies to a network, with people as vertices and handshakes as edges."
+      }
+    ]
   },
   {
     "id": "algebra",
     "title": "Abstract Algebra",
-    "stage": 1,
+    "stage": 5,
     "branch": "algebra",
     "essence": "Can a collection of symmetries have a shape of its own?",
     "use": "Turn a square through 90° and then reflect it. Reverse those two moves and a marked corner lands somewhere else. The group records exactly why the order matters.",
@@ -98,13 +366,13 @@
   {
     "id": "real",
     "title": "Real Analysis",
-    "stage": 1,
+    "stage": 5,
     "branch": "analysis",
     "essence": "What makes an infinite calculation give a trustworthy answer?",
     "use": "Prove that a continuous function on a closed, bounded interval reaches its highest value even when you cannot locate the point explicitly.",
     "summary": "Real analysis makes the word “approaches” precise. It tells you exactly what error you can allow, how far along a sequence you must go, and which properties survive when you take a limit.",
     "ready": "Can you calculate a limit or derivative and follow a proof with nested “for every” and “there exists” statements?",
-    "goal": "Prove convergence from the definition and justify the hypotheses of the main theorems of single-variable calculus.",
+    "goal": "Prove convergence from the definition, use the least-upper-bound property to show that a Cauchy sequence of real numbers converges, and justify the hypotheses of the main theorems of single-variable calculus.",
     "prereqs": [
       {
         "id": "proofs",
@@ -120,7 +388,7 @@
   {
     "id": "multi",
     "title": "Multivariable Calculus",
-    "stage": 1,
+    "stage": 5,
     "branch": "analysis",
     "essence": "Which way is uphill when a function depends on several coordinates?",
     "use": "On a contour map, the gradient at a point of nonzero slope points in the direction of steepest ascent, perpendicular to the contour through that point.",
@@ -136,12 +404,18 @@
     "helpful": [
       "linear"
     ],
-    "search": "multivariate calculus vector calculus partial derivatives multiple integrals"
+    "search": "multivariate calculus vector calculus partial derivatives multiple integrals",
+    "topics": [
+      {
+        "title": "Integration by parts in a region",
+        "text": "In the plane, the Laplacian Δu is the sum of the second derivatives in x and y. For smooth functions u and v, with v zero outside a compact set inside the region, integrate by parts once in each variable and add the results. The boundary terms vanish, giving ∫(−Δu)v = ∫∇u · ∇v."
+      }
+    ]
   },
   {
     "id": "graphs",
     "title": "Graph Theory",
-    "stage": 2,
+    "stage": 6,
     "branch": "discrete",
     "essence": "Which journeys are possible once you forget distances and remember only connections?",
     "use": "In a connected network of bridges, count the bridges meeting each piece of land. A walk can cross every bridge exactly once precisely when zero or two land masses have an odd count.",
@@ -151,7 +425,7 @@
     "prereqs": [
       {
         "id": "discrete",
-        "why": "Finite counting, recurrences and induction supply the main techniques for elementary graph proofs."
+        "why": "Counting incidences two ways explains why the degrees of a graph sum to twice its number of edges. Induction lets you prove a claim about a tree by removing a leaf."
       }
     ],
     "search": "graphs trees networks connectivity combinatorics"
@@ -159,25 +433,35 @@
   {
     "id": "rings",
     "title": "Rings and Fields",
-    "stage": 2,
+    "stage": 6,
     "branch": "algebra",
     "essence": "What happens when you enlarge a number system to make an equation solvable?",
     "use": "Start with real polynomials and impose the rule x² = −1. The resulting quotient ring gives a concrete construction of the complex numbers.",
     "summary": "A ring is a system where you can add, subtract and multiply. A field also lets you divide by any nonzero element. These rules explain which familiar moves in an equation still work in a new setting.",
     "ready": "Can you explain a kernel and form a quotient group using a normal subgroup?",
-    "goal": "Construct a quotient of a polynomial ring and determine when the quotient is a field.",
+    "goal": "Construct a quotient of a polynomial ring, use the quotient to recognise prime and maximal ideals, and adjoin a root of an irreducible polynomial to a field.",
     "prereqs": [
       {
         "id": "algebra",
         "why": "The group-theoretic ideas of kernels, homomorphisms and quotients carry over to rings."
       }
     ],
-    "search": "ring theory field theory polynomial ideals factorization factorisation"
+    "search": "ring theory field theory polynomial ideals factorization factorisation",
+    "topics": [
+      {
+        "title": "Prime and maximal ideals",
+        "text": "A proper ideal in a commutative ring with identity is prime when its quotient is an integral domain, and maximal when its quotient is a field. In the polynomial ring Q[x,y], setting x equal to zero leaves Q[y], a domain. The ideal (x) is prime and lies inside the larger proper ideal (x,y). Setting both variables equal to zero leaves the field Q, so (x,y) is maximal."
+      },
+      {
+        "title": "Adjoining a root",
+        "text": "In Q[x]/(x² − 2), the class α of x satisfies α² = 2. The polynomial x² − 2 is irreducible over the rational numbers because it is quadratic and has no rational root. The quotient is therefore a field. Each of its elements has a unique form a + bα with a and b rational."
+      }
+    ]
   },
   {
     "id": "topology",
     "title": "Point-set Topology",
-    "stage": 2,
+    "stage": 6,
     "branch": "geometry",
     "essence": "Which features of a space survive every continuous deformation with a continuous inverse?",
     "use": "Remove any point from a circle and the rest stays connected. Remove an interior point from a line segment and it splits in two. That difference proves the two spaces cannot be homeomorphic.",
@@ -198,12 +482,12 @@
   {
     "id": "complex",
     "title": "Complex Analysis",
-    "stage": 2,
+    "stage": 6,
     "branch": "analysis",
     "essence": "How much can the boundary of a region reveal about everything inside it?",
     "use": "If a function is holomorphic on and inside a circle, its value at the centre is the average of its values around the circumference. Knowing the boundary can determine the whole interior.",
     "summary": "A complex derivative must agree no matter which direction you approach from in the plane. That demand is so strong that a function differentiable throughout an open region has a power series near every point.",
-    "ready": "Can you follow a proof about limits and integrate along a parametrised curve in the plane?",
+    "ready": "Can you multiply numbers of the form a + bi, follow a proof about limits and integrate along a parametrised curve in the plane?",
     "goal": "Use Cauchy’s integral formula to study a holomorphic function and residues to evaluate a contour integral.",
     "prereqs": [
       {
@@ -220,7 +504,7 @@
   {
     "id": "measure",
     "title": "Measure Theory",
-    "stage": 2,
+    "stage": 6,
     "branch": "analysis",
     "essence": "How can a set be everywhere dense yet occupy no length at all?",
     "use": "The rational numbers meet every interval. Covering them with intervals of arbitrarily small total length shows that their Lebesgue measure is zero.",
@@ -233,12 +517,18 @@
         "why": "Suprema, countable limits and the limitations of Riemann integration motivate Lebesgue measure and integration."
       }
     ],
-    "search": "Lebesgue integration measurable functions dominated convergence"
+    "search": "Lebesgue integration measurable functions dominated convergence",
+    "topics": [
+      {
+        "title": "Square-integrable functions",
+        "text": "A measurable function f is square-integrable if the integral of |f|² is finite. For f(x) = x on [0, 1], that integral is 1/3, so its L² norm is √(1/3). Functions that agree except on a set of measure zero represent the same element of L²."
+      }
+    ]
   },
   {
     "id": "several",
     "title": "Multivariable Analysis",
-    "stage": 2,
+    "stage": 6,
     "branch": "analysis",
     "essence": "When does a nonlinear system behave like its linear approximation?",
     "use": "Suppose a continuously differentiable map has an invertible Jacobian at a point. The inverse function theorem guarantees that nearby outputs determine a unique nearby input.",
@@ -264,32 +554,43 @@
   {
     "id": "probability",
     "title": "Probability",
-    "stage": 2,
+    "stage": 6,
     "branch": "probability",
     "essence": "How should a prediction change when you learn that another event occurred?",
-    "use": "In a three-door game, a host always reveals a losing door after your first choice. If the prize was placed uniformly at random, switching wins with probability two thirds.",
+    "use": "A prize is equally likely to be behind any of three doors. Pick one. The host knows where the prize is, always opens an unchosen losing door and always offers a switch. Switching wins exactly when your first choice missed, which happens two times out of three.",
     "summary": "Probability assigns weights to possible outcomes. Those weights tell you how often an event should occur, what to expect on average, and how to revise a prediction when new information arrives.",
-    "ready": "Can you count outcomes with and without replacement and evaluate a definite integral?",
-    "goal": "Choose a distribution for a simple model, calculate conditional probabilities and find expectations using sums or integrals.",
+    "ready": "Can you list the outcomes of two coin tosses, express a chance as a fraction and evaluate a definite integral?",
+    "goal": "Choose a distribution for a simple model, calculate conditional probabilities, test independence and find expectations using sums or integrals.",
     "prereqs": [
       {
-        "id": "discrete",
-        "why": "Counting and finite sums underpin discrete sample spaces and distributions."
+        "id": "data-chance",
+        "why": "Counting outcomes and restricting a sample to a known event give the first models for probability and conditioning."
       },
       {
         "id": "calculus",
-        "why": "Densities, continuous distributions and expectations require integration."
+        "why": "Integrating a density over an interval gives its probability. Weighting each value by its density and integrating gives its expectation when the integral exists."
       }
     ],
     "helpful": [
+      "discrete",
       "multi"
     ],
-    "search": "elementary probability random variables distribution expectation"
+    "search": "elementary probability random variables distribution expectation",
+    "topics": [
+      {
+        "title": "Counting outcomes and independence",
+        "text": "Each of two coin tosses has two possible results, giving four ordered outcomes. If the coin is fair and the tosses are independent, every pair has probability one quarter. Conditioning on heads on the first toss leaves the chance of heads on the second at one half."
+      },
+      {
+        "title": "Conditional expectation",
+        "text": "Roll a fair die and learn that the result is even. The remaining values 2, 4 and 6 each have conditional probability one third, so the conditional mean is 4. With unequal probabilities, multiply each possible value by its conditional probability and sum the products."
+      }
+    ]
   },
   {
     "id": "galois",
     "title": "Galois Theory",
-    "stage": 3,
+    "stage": 7,
     "branch": "algebra",
     "essence": "Can the symmetries among an equation’s roots explain which formulas are possible?",
     "use": "The symmetries of a quadratic permit a formula using arithmetic and square roots. The groups that occur for some quintics explain why no formula using arithmetic and radicals can solve them all.",
@@ -311,7 +612,7 @@
   {
     "id": "algtop",
     "title": "Algebraic Topology",
-    "stage": 3,
+    "stage": 7,
     "branch": "geometry",
     "essence": "Can a loop shrink to a point without ever leaving its space?",
     "use": "Wind a loop once around a circle. Its winding number survives continuous deformations and prevents it from shrinking away.",
@@ -325,7 +626,7 @@
       },
       {
         "id": "algebra",
-        "why": "The fundamental group is an invariant, and continuous maps induce group homomorphisms."
+        "why": "Joining loops gives a group operation. Group homomorphisms let you describe what a continuous map does to those loops."
       }
     ],
     "search": "homotopy fundamental group covering spaces"
@@ -333,7 +634,7 @@
   {
     "id": "differential",
     "title": "Differential Geometry",
-    "stage": 3,
+    "stage": 7,
     "branch": "geometry",
     "essence": "How do you take a derivative on a curved space with no single coordinate grid?",
     "use": "Longitude breaks down at the poles. Overlapping coordinate charts let you describe a traveller’s motion smoothly across the whole globe. At each instant, the velocity lies in the local tangent plane.",
@@ -355,28 +656,25 @@
   {
     "id": "functional",
     "title": "Functional Analysis",
-    "stage": 3,
+    "stage": 7,
     "branch": "analysis",
     "essence": "What if a whole function were a single point in a vector space?",
     "use": "Choose a finite collection of waveforms to approximate a signal. Projecting the signal onto their span gives the combination with the smallest mean-square error.",
-    "summary": "Functions can be added, scaled and given a notion of distance, just like vectors. Functional analysis studies these spaces and the operations on them, even when infinitely many independent directions are needed.",
-    "ready": "Can you prove that a sequence is Cauchy, check continuity in a metric space and find the kernel of a linear map?",
+    "summary": "Functions can be added, scaled and given a notion of distance, just like vectors. A norm gives the distance between two vectors as the norm of their difference. A normed space is complete if every Cauchy sequence has a limit in the space. A complete space whose norm comes from an inner product is a Hilbert space.",
+    "ready": "Can you explain why a Cauchy sequence of real numbers converges, find the kernel of a linear map and project a vector onto a line?",
     "goal": "Prove that a linear operator is bounded and use completeness or orthogonality to analyse an infinite-dimensional example.",
     "prereqs": [
       {
         "id": "real",
-        "why": "Estimates, series and limiting arguments are central to convergence in a normed space."
+        "why": "Estimates and Cauchy sequences let you reason about convergence and completeness when a norm measures the distance between vectors."
       },
       {
         "id": "linear",
-        "why": "The objects of study are vector spaces, inner products and linear operators."
-      },
-      {
-        "id": "topology",
-        "why": "The metric-space part supplies the continuity, compactness and completeness used in Banach and Hilbert spaces."
+        "why": "Linear maps, inner products and orthogonal projections supply finite-dimensional examples of operators and Hilbert-space geometry."
       }
     ],
     "helpful": [
+      "topology",
       "measure"
     ],
     "search": "Banach Hilbert normed spaces operators"
@@ -385,13 +683,13 @@
     "id": "random",
     "title": "Measure-theoretic Probability",
     "short": "Advanced Probability",
-    "stage": 3,
+    "stage": 7,
     "branch": "probability",
     "essence": "What does it mean for a sequence of random outcomes to settle down?",
     "use": "Give a precise meaning to the claim that the fraction of heads approaches one half for almost every infinite sequence of fair independent tosses.",
     "summary": "Measure theory gives probability a language for experiments with infinitely many possible outcomes. It distinguishes different senses of convergence and defines an expectation even when listing all possible outcomes is impossible.",
     "ready": "Can you explain independence and expectation, and apply dominated convergence to an integral?",
-    "goal": "Distinguish almost sure convergence from convergence in probability and justify a limit of expectations.",
+    "goal": "Distinguish almost sure convergence from convergence in probability, justify limits of expectations and characterise a conditional expectation from the information available.",
     "prereqs": [
       {
         "id": "measure",
@@ -402,29 +700,41 @@
         "why": "Conditioning, independence and distributions provide the probabilistic questions that the new machinery answers."
       }
     ],
-    "search": "advanced probability measure theoretic probability convergence random variables"
+    "search": "advanced probability measure theoretic probability convergence random variables",
+    "topics": [
+      {
+        "title": "Conditioning on information",
+        "text": "For an integrable random variable X, a conditional expectation given a sigma-algebra is a random variable Y measurable with respect to that sigma-algebra. On each event in it, the integrals of X and Y agree. For a finite partition, Y is the conditional mean on each cell of positive probability."
+      }
+    ]
   },
   {
     "id": "commutative",
     "title": "Commutative Algebra",
-    "stage": 3,
+    "stage": 7,
     "branch": "algebra",
     "essence": "What can you learn about an entire ring by examining it near a single prime ideal?",
     "use": "Zoom in algebraically on a point of a polynomial curve. Localisation makes functions that are nonzero there invertible and keeps the behaviour near that point in view.",
     "summary": "In a commutative ring, the order of multiplication makes no difference. Its ideals let you impose equations consistently. Prime ideals identify places where you can examine the ring’s local behaviour.",
     "ready": "Can you form a quotient ring and distinguish a prime ideal from a maximal ideal?",
-    "goal": "Localise a polynomial ring at a prime ideal and interpret what becomes invertible.",
+    "goal": "Localise a polynomial ring at a prime ideal and explain what becomes invertible. Find the kernel and image of a module map and identify the quotient by its kernel.",
     "prereqs": [
       {
         "id": "rings",
         "why": "Ideals, ring homomorphisms and quotients are the objects that localisation and module theory refine."
+      }
+    ],
+    "topics": [
+      {
+        "title": "Modules and quotients",
+        "text": "A module is an abelian group whose elements can be scaled by elements of a ring, with the usual rules for adding and multiplying scalars. The integers form a module over themselves. The map sending an integer to its residue modulo 3 preserves addition and integer scaling. Its kernel is the submodule 3Z of multiples of three. In the quotient Z/3Z, two integers represent the same element exactly when their difference belongs to 3Z. The three resulting classes give the image of the map."
       }
     ]
   },
   {
     "id": "representation",
     "title": "Representation Theory",
-    "stage": 3,
+    "stage": 7,
     "branch": "algebra",
     "essence": "Can a symmetry be understood by watching how it moves vectors?",
     "use": "Let the rotations and reflections of a triangle permute three coordinates. The resulting space splits into a fixed line and a moving plane, revealing two simpler pieces of the action.",
@@ -445,7 +755,7 @@
   {
     "id": "fourier",
     "title": "Fourier Analysis",
-    "stage": 3,
+    "stage": 7,
     "branch": "analysis",
     "essence": "How can smooth waves add up to a signal with a sharp corner?",
     "use": "Reconstruct a periodic triangular wave by adding one harmonic at a time. The coefficient of each sine or cosine measures how much of that frequency is present.",
@@ -466,7 +776,7 @@
   {
     "id": "algnumber",
     "title": "Algebraic Number Theory",
-    "stage": 4,
+    "stage": 8,
     "branch": "algebra",
     "essence": "What becomes of prime factorisation when the integers grow into a larger number system?",
     "use": "In the Gaussian integers, 5 splits as (2 + i)(2 − i). Follow how ordinary primes split, remain prime or ramify in a number field.",
@@ -492,7 +802,7 @@
   {
     "id": "alggeom",
     "title": "Algebraic Geometry",
-    "stage": 4,
+    "stage": 8,
     "branch": "algebra",
     "essence": "How much of a geometric shape is written into the polynomials that vanish on it?",
     "use": "The equations xy = 0 and y² = x³ produce a crossing and a cusp. Their coordinate rings let you study these singular points with algebra.",
@@ -513,7 +823,7 @@
   {
     "id": "riemannian",
     "title": "Riemannian Geometry",
-    "stage": 4,
+    "stage": 8,
     "branch": "geometry",
     "essence": "How could an inhabitant of a surface detect its curvature without stepping outside it?",
     "use": "Walk north from the equator to the pole, turn 90°, return to the equator, then follow it home. Your triangle has three right angles. Its angle sum reveals the sphere’s curvature.",
@@ -530,7 +840,7 @@
   {
     "id": "difftop",
     "title": "Differential Topology",
-    "stage": 4,
+    "stage": 8,
     "branch": "geometry",
     "essence": "When two smooth shapes meet, what makes their intersection survive a small nudge?",
     "use": "Two crossing curves in the plane continue to cross under small local perturbations. Tangent curves can separate. Transversality captures the difference and extends it to higher dimensions.",
@@ -548,7 +858,7 @@
     "id": "liegroups",
     "title": "Lie Groups and Lie Algebras",
     "short": "Lie Groups",
-    "stage": 4,
+    "stage": 8,
     "branch": "geometry",
     "essence": "How can tiny motions around the identity reveal the structure of a continuous group of symmetries?",
     "use": "An infinitesimal rotation is a skew-symmetric matrix. Its matrix exponential traces a one-parameter family of genuine rotations, turning a tangent vector into a continuous motion.",
@@ -569,28 +879,37 @@
   {
     "id": "homology",
     "title": "Homology Theory",
-    "stage": 4,
+    "stage": 8,
     "branch": "geometry",
     "essence": "When is a closed loop the boundary of something that actually lies in the space?",
     "use": "Triangulate a torus, turn edge and face boundaries into matrices, and recover two independent one-dimensional holes from their kernels and images.",
     "summary": "Homology measures holes by comparing two kinds of objects that have no boundary. Some loops enclose a collection of faces in the space. Others do not, and their surviving classes record one-dimensional holes.",
-    "ready": "Can you reason about homotopy, form a quotient group and compute the kernel and image of a matrix?",
-    "goal": "Construct a simplicial chain complex and calculate its homology over a field by linear algebra.",
+    "ready": "Can you describe a circle as an interval with its ends identified, and find the kernel and image of a matrix?",
+    "goal": "Construct a simplicial chain complex, calculate its homology over a field, and use homotopy invariance to compare spaces.",
     "prereqs": [
       {
-        "id": "algtop",
-        "why": "The course uses homotopy invariance and induced maps to compare spaces, extending familiar ideas from the fundamental group."
+        "id": "topology",
+        "why": "Gluing vertices, edges and faces produces a topological space. Continuous maps give a way to compare the spaces whose holes you want to count."
       },
       {
         "id": "linear",
-        "why": "Kernels, images and quotients of vector spaces compute homology over a field."
+        "why": "A boundary matrix records where each edge or face ends. Its kernel gives the cycles, and the image of the next boundary matrix identifies which cycles bound."
+      }
+    ],
+    "helpful": [
+      "algtop"
+    ],
+    "topics": [
+      {
+        "title": "The edge of a triangle",
+        "text": "Orient three edges around a triangle and add them. At each vertex one edge arrives and one leaves, so the sum has boundary zero. On the outline alone this cycle represents a hole. Add the triangular face and that same cycle becomes its boundary, so its homology class is zero."
       }
     ]
   },
   {
     "id": "harmonic",
     "title": "Harmonic Analysis",
-    "stage": 4,
+    "stage": 8,
     "branch": "analysis",
     "essence": "What becomes of a frequency spectrum when the original signal never repeats?",
     "use": "A pulse on the real line has a continuous range of frequencies. Convolving it with a Gaussian damps the high frequencies and smooths the pulse.",
@@ -611,28 +930,37 @@
   {
     "id": "stochastic",
     "title": "Stochastic Processes",
-    "stage": 4,
+    "stage": 8,
     "branch": "probability",
     "essence": "What can the rule for a single random step tell you about an entire future?",
-    "use": "Follow a random walk until it first hits a boundary. Transition probabilities and martingales give two ways to calculate the chance of hitting the left boundary first.",
+    "use": "Start a walk at 1 on the integers from 0 to 3. At each step toss a fair coin independently to move one unit left or right. Stop on reaching either endpoint. Conditioning on the first step gives the chance of reaching 3 first. The position is also a martingale, which gives a second way to find the same probability.",
     "summary": "A stochastic process is a family of random quantities evolving together in time. Its rules describe the probabilities of whole paths, including how future outcomes depend on what has happened so far.",
-    "ready": "Can you condition an expectation on past information and calculate powers of a transition matrix?",
-    "goal": "Find hitting probabilities for a finite Markov chain and justify a stopping-time argument in a bounded example.",
+    "ready": "Can you find the average payoff given one event in a finite experiment and multiply a matrix by a vector?",
+    "goal": "Find hitting probabilities for a finite Markov chain and justify a stopping-time argument for a fair game stopped by a fixed deadline.",
     "prereqs": [
       {
-        "id": "random",
-        "why": "This route includes martingales and stopping times, which use conditional expectation and measure-theoretic convergence."
+        "id": "probability",
+        "why": "Conditioning on the first step gives equations for hitting probabilities. Conditional expectations describe a fair game given the steps observed so far."
       },
       {
         "id": "linear",
-        "why": "Transition matrices, powers and stationary vectors describe finite-state Markov chains."
+        "why": "Matrix multiplication combines successive transitions, and solving simultaneous linear equations gives the chance of reaching one state before another."
+      }
+    ],
+    "helpful": [
+      "random"
+    ],
+    "topics": [
+      {
+        "title": "Stopping a fair walk",
+        "text": "Stop the walk at its first boundary hit or after n steps, whichever comes first. Each step before the deadline has mean increment zero, so the expected final position is 1. Without a deadline the hitting time has no fixed upper bound. From either interior state, half the next steps reach a boundary. The chance of still walking after n steps is (1/2)ⁿ. Positions stay between 0 and 3, so removing the deadline changes the expected position by at most 3 × (1/2)ⁿ. In the limit the mean is still 1. The endpoint is 0 or 3, so the chance of reaching 3 is 1/3."
       }
     ]
   },
   {
     "id": "analyticnumber",
     "title": "Analytic Number Theory",
-    "stage": 4,
+    "stage": 8,
     "branch": "algebra",
     "essence": "How can a function of a complex variable reveal where the prime numbers lie?",
     "use": "For real s greater than 1, the zeta function is both a sum over all positive integers and a product over all primes. That identity lets analysis probe the distribution of primes.",
@@ -653,33 +981,38 @@
   {
     "id": "homological",
     "title": "Homological Algebra",
-    "stage": 5,
+    "stage": 9,
     "branch": "algebra",
     "essence": "What information survives when algebraic objects are arranged in a sequence of maps?",
     "use": "Break a chain complex into simpler pieces. A long exact sequence transfers information between their homology groups and turns a large calculation into smaller ones.",
     "summary": "Arrange algebraic objects in a sequence of maps where two successive maps compose to zero. Homology measures exactly which elements are killed by the next map without having come from the previous one.",
-    "ready": "Can you compute homology from a boundary map and work with submodules and quotient modules?",
+    "ready": "Can you find the kernel and image of a module homomorphism and form the quotient by a submodule?",
     "goal": "Extract the long exact sequence in homology from a short exact sequence of chain complexes and use it in an example.",
     "prereqs": [
       {
         "id": "commutative",
-        "why": "Modules, module homomorphisms and quotients provide the algebraic objects used in this route."
-      },
+        "why": "Boundary maps are module homomorphisms. Because two successive maps compose to zero, the image of the first lies in the kernel of the second, and the quotient of those submodules gives homology."
+      }
+    ],
+    "helpful": [
+      "homology"
+    ],
+    "topics": [
       {
-        "id": "homology",
-        "why": "Concrete chain complexes and cycles modulo boundaries supply examples for the abstract constructions."
+        "title": "Exactness at one term",
+        "text": "Map Z to Z by doubling, then map Z to Z/2Z by taking parity. The composite is zero. At the middle term, the second map kills the even integers, exactly the image of the first map. The sequence is exact there and its middle homology is zero. If the first map instead multiplies by four, its image is 4Z. The middle homology is then 2Z/4Z, with two classes represented by 0 and 2."
       }
     ]
   },
   {
     "id": "derham",
     "title": "de Rham Cohomology",
-    "stage": 5,
+    "stage": 9,
     "branch": "geometry",
     "essence": "Can an integral around a loop detect a hole that every local calculation misses?",
     "use": "On a punctured plane, the angular one-form is closed and integrates to 2π around the unit circle. It cannot be the derivative of a globally defined real-valued potential.",
     "summary": "A differential form is something you can integrate along a curve, across a surface or over a higher-dimensional region. De Rham cohomology detects when a form has local potentials that cannot be joined into one global potential.",
-    "ready": "Can you calculate in smooth coordinate charts, orient a boundary and explain why a cycle can represent a homology class?",
+    "ready": "Can you calculate in a smooth coordinate chart, integrate along a parametrised curve and explain when two cycles represent the same homology class?",
     "goal": "Compute a nonzero period, show that a closed form is not exact, and relate the result to a homology class.",
     "prereqs": [
       {
@@ -696,25 +1029,42 @@
     "id": "elliptic",
     "title": "Elliptic Partial Differential Equations",
     "short": "Elliptic PDE",
-    "stage": 5,
+    "stage": 9,
     "branch": "analysis",
     "essence": "If you know the temperature along the edge of a plate, can you recover the steady temperature everywhere inside?",
     "use": "On a disk with no internal heat sources, boundary temperatures determine a unique harmonic temperature field. The Poisson kernel tells you exactly how much each boundary point contributes.",
     "summary": "Elliptic equations describe spatial balance. In the simplest example, a harmonic function’s value at a point equals its average around every sufficiently small circle. Such local rules link the interior of a region to its boundary.",
-    "ready": "Can you compute a Laplacian, use integration by parts and interpret a Fourier transform in L²?",
+    "ready": "Can you compute a Laplacian, integrate by parts in a region, and explain how an integral of a square defines an L² norm?",
     "goal": "Formulate a weak Dirichlet problem and prove uniqueness of its solution using an energy estimate.",
     "prereqs": [
       {
-        "id": "several",
-        "why": "Gradients, the Laplacian and multivariable integration by parts are the local calculus of elliptic equations."
+        "id": "multi",
+        "why": "Integration by parts moves one derivative from the unknown function to a test function and turns the Laplacian into a product of gradients."
+      },
+      {
+        "id": "measure",
+        "why": "Integrating the squared length of a weak gradient gives its energy. Square-integrable functions and their weak derivatives are considered up to equality almost everywhere."
       },
       {
         "id": "functional",
-        "why": "Hilbert spaces, bounded operators and duality underpin the variational formulation of weak solutions."
+        "why": "Functions with zero boundary values and square-integrable weak derivatives form a Hilbert space with the gradient inner product on a bounded smooth region. This inner product measures the energy of the difference of two solutions."
+      }
+    ],
+    "helpful": [
+      "harmonic"
+    ],
+    "topics": [
+      {
+        "title": "Weak derivatives and the Dirichlet problem",
+        "text": "A weak derivative satisfies the integration-by-parts identity against every smooth, compactly supported test function. For −Δu = f on a bounded smooth region with u zero on the boundary, seek u in H¹₀, the closure of smooth compactly supported functions in the norm that measures both the function and its gradient in L². The weak equation is ∫∇u · ∇v = ∫fv for every v in H¹₀, with f in L²."
       },
       {
-        "id": "harmonic",
-        "why": "The Fourier transform and its L² identity are used for constant-coefficient equations and Sobolev estimates."
+        "title": "Uniqueness from energy",
+        "text": "If two solutions have the same forcing and boundary values, their difference w lies in H¹₀. Test the difference equation with w. This gives ∫|∇w|² = 0. Poincaré’s inequality bounds the L² norm of w by a constant times the L² norm of its gradient, so w is zero almost everywhere."
+      },
+      {
+        "title": "Fourier methods for constant coefficients",
+        "text": "For a smooth, rapidly decreasing function on the plane, taking the Fourier transform turns each derivative into multiplication by a frequency factor. In angular-frequency coordinates the negative Laplacian becomes multiplication by |ξ|²."
       }
     ]
   }

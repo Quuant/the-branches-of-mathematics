@@ -19,16 +19,13 @@
 .at-space { position: relative; overflow: hidden; min-height: 100%; }
 .at-plane { position: absolute; left: 0; top: 0; transform-origin: top left; isolation: isolate; }
 .at-lines { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-.at-chart-marks { fill: none; stroke-width: .7; }
 .at-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .at-path { transition: opacity .28s,stroke .28s,stroke-width .28s; }
 
 /* Stage markers and course names. */
 .at-rank {
-  position: absolute; z-index: 1; left: 18px; display: flex; align-items: center;
-  gap: 7px; line-height: 1; pointer-events: none;
+  position: absolute; z-index: 1; left: 18px; pointer-events: none;
 }
-.at-rank-mark { display: grid; place-items: center; min-width: 14px; }
 .at-rank-title { text-transform: uppercase; }
 
 /* Pointer and keyboard interaction. */

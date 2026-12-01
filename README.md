@@ -1,8 +1,8 @@
 # The Branches of Mathematics
 
-[Open the illustrated field guide](https://quuant.github.io/the-branches-of-mathematics/)
+[Open the subject map](https://quuant.github.io/the-branches-of-mathematics/)
 
-An illustrated field guide for independent learners of pure mathematics. Follow a prerequisite path through 35 subjects, open a folio to explore its animated illustration, and see what the subject lets you do. The tree describes one route through the material. Many mathematics courses take a different order.
+An illustrated map of 41 subjects for independent learners, from counting and measuring to university mathematics. Start with a familiar subject and follow the connections to see how its ideas are used later. Each connection explains what the earlier subject contributes.
 
 ## Open the guide
 
@@ -11,7 +11,7 @@ Open `index.html` in a browser. The guide works offline. Bookmarks and learning 
 ## Edit and build
 
 - **Subject descriptions and prerequisites** live in `src/curriculum.json`. Each subject has a stable ID. A prerequisite refers to another subject by its ID and explains what it contributes.
-- **The page layout** lives in `src/atlas.html`. The stylesheets in `src/styles/` control the foldout, facing pages, and reading room.
+- **The page layout** lives in `src/atlas.html`. The stylesheets in `src/styles/` control the subject map, subject details, and navigation.
 - **Illustrations and interactions** live in `src/scripts/`. The images and ornaments live in `src/art/`.
 
 Run the build from the repository root with Python 3:

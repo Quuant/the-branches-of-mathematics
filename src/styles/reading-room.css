@@ -59,10 +59,6 @@ html[data-setting="night"] {
   letter-spacing: -.049em; text-wrap: balance; text-shadow: 0 2px 12px #100c0ad9;
 }
 .room-mast .gallery-inscription h1 em { font: italic 400 1em/1.06 var(--serif); color: #e0bd88; letter-spacing: -.055em; }
-.room-mast .gallery-inscription p {
-  margin: 4px 0 0 2px; color: #d7c6a9; font: italic 400 clamp(13px,1.05vw,17px)/1.33 var(--serif);
-  text-shadow: 0 2px 6px #160f09;
-}
 .gallery-light {
   pointer-events: none; position: absolute; inset: 0;
   background: radial-gradient(ellipse at 94% 52%, #f6bc711b, transparent 12%);
@@ -112,7 +108,6 @@ html[data-setting="night"] {
   .gallery-inscription {max-width:82%}
   .room-mast .gallery-inscription h1 {font-size:clamp(24px,6.7vw,32px);line-height:1.01}
   .room-mast .gallery-inscription h1 em {display:block}
-  .room-mast .gallery-inscription p {margin:3px 0 0;font-size:12px;line-height:1.24;max-width:44ch}
 }
 
 @media(max-width:600px) {
